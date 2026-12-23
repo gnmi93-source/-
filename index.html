@@ -1,0 +1,2544 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>영수증 정산기</title>
+<meta name="description" content="영수증을 넣고 각자 먹은 메뉴를 고르면, 나눠 먹은 메뉴와 할인까지 반영해 한 사람씩 낼 돈을 계산해요.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="정산기">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f4f6">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17171c">
+<!-- 화면과 사진 읽기 서버의 주소가 다를 때만 채웁니다. 예: content="https://my-receipt-api.example.com" -->
+<meta name="receipt-api" content="">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: a plain grey page of white rounded cards, one step on screen at a time, one blue button at the bottom.
+     One column on a phone; from 960px the result sits beside the step. On a phone, dialogs rise from the bottom. */
+  --bg:#f2f4f6; --surface:#ffffff; --field:#f2f4f6; --soft:#f9fafb; --fill:#f2f4f6; --fill-press:#e5e8eb; --seg-on:#ffffff;
+  --ink:#191f28; --sub:#4e5968; --mute:#636e7c; --line:#e5e8eb;
+  --accent:#1f6fea; --accent-press:#1b64da; --on-accent:#ffffff; --blue:#3182f6; --blue-soft:#e8f3ff; --blue-ink:#1b64da;
+  --red-soft:#ffeeee; --red-ink:#d22030; --green-soft:#e5f8f0; --green-ink:#007a52;
+  --toast:#333d4b; --shadow:rgba(2,32,71,.08);
+  --font:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#17171c; --surface:#202027; --field:#2c2c35; --soft:#26262e; --fill:#2c2c35; --fill-press:#3a3a45; --seg-on:#3f3f4b;
+    --ink:#ececf0; --sub:#b0b3bd; --mute:#9a9da8; --line:#34343d;
+    --accent:#1f6fea; --accent-press:#3182f6; --on-accent:#ffffff; --blue:#4593fc; --blue-soft:#1a2740; --blue-ink:#6aa8ff;
+    --red-soft:#3a1d22; --red-ink:#ff7884; --green-soft:#15332a; --green-ink:#3fd29a;
+    --toast:#4a4a56; --shadow:rgba(0,0,0,.4);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17171c; --surface:#202027; --field:#2c2c35; --soft:#26262e; --fill:#2c2c35; --fill-press:#3a3a45; --seg-on:#3f3f4b;
+  --ink:#ececf0; --sub:#b0b3bd; --mute:#9a9da8; --line:#34343d;
+  --accent:#1f6fea; --accent-press:#3182f6; --on-accent:#ffffff; --blue:#4593fc; --blue-soft:#1a2740; --blue-ink:#6aa8ff;
+  --red-soft:#3a1d22; --red-ink:#ff7884; --green-soft:#15332a; --green-ink:#3fd29a;
+  --toast:#4a4a56; --shadow:rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+p{margin:0}
+
+.layout{display:flex;flex-direction:column;gap:12px;padding:max(12px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));max-width:632px;margin:0 auto}
+.col{min-width:0;display:flex;flex-direction:column;gap:12px}
+.banner{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--blue-soft);border-radius:18px;padding:14px 16px;font-size:15px}
+.banner span{flex:1 1 220px}
+.banner .btn{background:var(--surface);color:var(--blue-ink)}
+
+.card{background:var(--surface);border-radius:24px;padding:24px 20px;display:flex;flex-direction:column;gap:14px}
+.card h3{margin:0;font-size:20px;line-height:1.35;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;text-wrap:balance}
+.no{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue-soft);color:var(--blue-ink);font-size:14px;font-weight:700;flex:none}
+.hint{font-size:14px;color:var(--sub)}
+.empty{font-size:15px;color:var(--sub);padding:4px 0}
+
+.btn{appearance:none;border:0;background:var(--fill);color:var(--ink);border-radius:14px;padding:12px 16px;font-size:16px;font-weight:600;line-height:1.25;min-height:50px;cursor:pointer;transition:transform .1s ease,background-color .15s ease,filter .15s ease}
+.btn:hover{background:var(--fill-press)}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{background:var(--accent-press)}
+.btn-weak{background:var(--blue-soft);color:var(--blue-ink)}
+.btn-weak:hover{background:var(--blue-soft);filter:brightness(.96)}
+.btn-lg{min-height:56px;font-size:17px;border-radius:16px}
+.btn-sm{min-height:38px;padding:8px 12px;font-size:14px;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px}
+.btn-row>.btn{flex:1 1 130px}
+.linkish{appearance:none;border:0;background:none;padding:6px 0;color:var(--blue-ink);font-size:14px;font-weight:600;cursor:pointer}
+.linkish:hover{text-decoration:underline;text-underline-offset:3px}
+.icon-btn{appearance:none;border:0;background:none;color:var(--mute);width:40px;height:40px;font-size:21px;line-height:1;border-radius:12px;cursor:pointer;flex:none}
+.icon-btn:hover{background:var(--fill);color:var(--ink)}
+
+input[type=text],textarea,select{width:100%;border:0;border-radius:14px;background:var(--field);padding:12px 16px;font-size:17px;min-height:52px;transition:box-shadow .15s ease}
+input[type=text]:focus,textarea:focus,select:focus{outline:none;box-shadow:inset 0 0 0 2px var(--blue)}
+textarea{min-height:112px;resize:vertical;font-size:15px;line-height:1.5}
+input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:var(--sub)}
+.field>.seg{align-self:flex-start}
+.inline{display:flex;gap:8px}
+.inline input{flex:1;min-width:0}
+.inline .btn{min-height:52px}
+
+.status{display:flex;align-items:center;gap:10px;background:var(--blue-soft);border-radius:14px;padding:10px 10px 10px 16px;font-size:15px;font-weight:500}
+.status span{flex:1}
+.status .btn{background:var(--surface)}
+.spin{width:18px;height:18px;border:2.5px solid var(--blue);border-top-color:transparent;border-radius:50%;animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.notice{background:var(--blue-soft);border-radius:14px;padding:12px 16px;font-size:15px}
+.notice.warn{background:var(--red-soft)}
+
+.photo{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:16px;padding:10px}
+.photo img{width:54px;height:72px;object-fit:cover;border-radius:10px;background:var(--fill);flex:none}
+.photo-acts{display:flex;flex-wrap:wrap;gap:8px}
+
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c,var(--mute));flex:none}
+.pchips{display:flex;flex-wrap:wrap;gap:8px}
+.pchip{display:inline-flex;align-items:center;gap:8px;background:var(--fill);border-radius:999px;padding:5px 5px 5px 13px;font-size:15px;font-weight:600;max-width:100%}
+.pchip .pname{overflow-wrap:anywhere}
+.pchip button{appearance:none;border:0;background:var(--surface);color:var(--sub);width:30px;height:30px;border-radius:50%;font-size:16px;line-height:1;cursor:pointer;flex:none}
+
+.seg{display:inline-flex;padding:4px;border-radius:14px;background:var(--fill);flex:none}
+.seg button{appearance:none;border:0;background:none;border-radius:10px;padding:8px 14px;font-size:15px;font-weight:600;color:var(--sub);min-height:40px;cursor:pointer;transition:background-color .15s ease}
+.seg button.on{background:var(--seg-on);color:var(--ink);box-shadow:0 1px 3px var(--shadow)}
+.seg-wide{display:flex}
+.seg-wide button{flex:1}
+
+.items{display:flex;flex-direction:column;gap:10px}
+.item{border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.item.is-un{border-color:transparent;background:var(--red-soft)}
+.item.is-un input[type=text]{background:var(--surface)}
+.item-head{display:flex;align-items:center;gap:4px}
+.item-head input{font-weight:600}
+.item-nums{display:flex;gap:12px}
+.mini{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);white-space:nowrap}
+.mini input{width:64px;text-align:center;padding:12px 8px}
+.mini.grow{flex:1;min-width:0}
+.mini.grow input{width:100%;min-width:0;text-align:right;font-weight:600;padding:12px 16px}
+.eaters{display:flex;flex-wrap:wrap;gap:8px}
+.eater{appearance:none;border:0;background:var(--fill);color:var(--sub);border-radius:999px;padding:8px 14px 8px 11px;font-size:15px;font-weight:600;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;text-align:left;overflow-wrap:anywhere;transition:transform .1s ease,background-color .15s ease}
+.eater:active{transform:scale(.96)}
+.eater.on{background:var(--blue-soft);color:var(--blue-ink);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.eater.all{background:none;box-shadow:inset 0 0 0 1.5px var(--line);padding:8px 14px}
+.item.is-un .eater:not(.on):not(.all){background:var(--surface)}
+.stepper{display:inline-flex;align-items:center;background:var(--blue-soft);color:var(--blue-ink);border-radius:999px;min-height:40px;box-shadow:inset 0 0 0 1.5px var(--blue)}
+.stepper button{appearance:none;border:0;background:none;color:inherit;font-weight:700;font-size:19px;width:38px;min-height:40px;cursor:pointer;border-radius:999px}
+.stepper .nm{font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:7px}
+.stepper .nm b{background:var(--surface);border-radius:8px;padding:0 7px;font-variant-numeric:tabular-nums}
+.item-meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;font-size:14px;color:var(--sub);min-height:20px}
+.item-meta span,.alert div,.pick-sub,.stepper .nm,.notice,.toast span,.res-foot{min-width:0;overflow-wrap:anywhere}
+.warn-txt{color:var(--red-ink);font-weight:600}
+
+.picklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.pick{border-radius:18px;background:var(--soft);overflow:hidden}
+.pick.on{background:var(--blue-soft);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.pick-main{appearance:none;border:0;background:none;width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;text-align:left;min-height:64px;cursor:pointer}
+.box{width:26px;height:26px;border:2px solid var(--mute);border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;color:#fff;flex:none}
+.pick.on .box{background:var(--accent);border-color:var(--accent)}
+.pick-text{flex:1;min-width:0;display:flex;flex-direction:column}
+.pick-name{font-weight:600;font-size:16px;overflow-wrap:anywhere}
+.pick-name small{font-weight:500;color:var(--sub);font-size:14px}
+.pick-sub{font-size:14px;color:var(--sub)}
+.pick-price{font-size:15px;font-weight:600;flex:none}
+.pick-step{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px 12px 54px;font-size:14px;color:var(--sub)}
+
+.adjs{display:flex;flex-direction:column;gap:10px}
+.adjs:empty{display:none}
+.adj{border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.adj-head{display:flex;align-items:center;gap:8px}
+.tag{font-size:13px;font-weight:700;border-radius:8px;padding:3px 8px;flex:none}
+.tag.disc{background:var(--green-soft);color:var(--green-ink)}
+.tag.extra{background:var(--blue-soft);color:var(--blue-ink)}
+.adj-body{display:flex;flex-wrap:wrap;gap:8px}
+.adj-body .val{flex:1 1 100px;min-width:0;text-align:right;font-weight:600}
+.adj-body select{flex:1 1 170px;min-width:0}
+.adj-note{font-size:14px;color:var(--sub)}
+.ledger{display:grid;grid-template-columns:1fr auto;gap:6px 14px;margin:0;font-size:15px;background:var(--soft);border-radius:16px;padding:14px 16px}
+.ledger dt{color:var(--sub)}
+.ledger dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.ledger .tot{color:var(--ink);font-weight:700;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
+.pill{display:inline-block;border-radius:8px;padding:3px 9px;font-size:13px;font-weight:700;white-space:nowrap}
+.pill.ok{background:var(--green-soft);color:var(--green-ink)}
+.pill.bad{background:var(--red-soft);color:var(--red-ink)}
+
+.alerts{display:flex;flex-direction:column;gap:8px}
+.alerts:empty{display:none}
+.alert{background:var(--red-soft);border-radius:16px;padding:14px 16px;font-size:15px;display:flex;flex-direction:column;gap:10px}
+.alert b{color:var(--red-ink)}
+.alert .btn{background:var(--surface)}
+.alert.info{background:var(--blue-soft)}
+.alert.info b{color:var(--blue-ink)}
+.alert-acts{display:flex;flex-wrap:wrap;gap:8px}
+
+.res{display:flex;flex-direction:column;gap:10px}
+.res-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.res-sum{display:flex;flex-direction:column;min-width:0}
+.res-cap{font-size:14px;color:var(--sub);font-weight:500;overflow-wrap:anywhere}
+.res-total{font-size:32px;line-height:1.25;font-weight:700;letter-spacing:-.02em}
+.res-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.res-row{padding:16px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.res-row:first-child{border-top:0}
+.res-head{display:flex;align-items:center;gap:12px}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px;flex:none}
+.res-who{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.res-name{font-weight:700;font-size:17px;overflow-wrap:anywhere}
+.badge{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;border-radius:6px;padding:1px 6px;background:var(--blue-soft);color:var(--blue-ink);vertical-align:2px}
+.res-label{font-size:14px;color:var(--sub);overflow-wrap:anywhere}
+.res-amt{font-size:19px;font-weight:700;white-space:nowrap}
+.res-lines{background:var(--soft);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:3px}
+.res-line{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--sub)}
+.res-line span:first-child{overflow-wrap:anywhere}
+.res-line span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.res-line.minus{color:var(--green-ink)}
+.res-foot{font-size:15px;background:var(--soft);border-radius:16px;padding:14px 16px}
+
+.hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.hist li{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.hist li:first-child{border-top:0}
+.hist-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.hist-main strong{font-size:16px;overflow-wrap:anywhere}
+.hist-sub{font-size:14px;color:var(--sub)}
+.hist-acts{display:flex;align-items:center;flex:none}
+
+.foot{text-align:center;font-size:13px;color:var(--sub);padding:20px 16px}
+
+.bottom{position:sticky;bottom:0;z-index:5;display:flex;flex-direction:column;max-width:632px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));pointer-events:none}
+.bottom>*{pointer-events:auto}
+.toast{align-self:center;margin-bottom:10px;display:flex;align-items:center;gap:10px;background:var(--toast);color:#fff;border-radius:14px;padding:10px 10px 10px 16px;font-size:15px;max-width:100%;box-shadow:0 6px 20px var(--shadow)}
+.toast .btn{background:rgba(255,255,255,.18);color:#fff}
+.dock{background:var(--surface);border-radius:24px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -6px 24px var(--shadow)}
+.dock-head{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 20px;font-size:16px}
+.dock-head strong{flex:1}
+.dock-body{flex:1;overflow:auto;background:var(--fill);-webkit-overflow-scrolling:touch}
+.dock-body img{display:block;width:100%;max-width:none;height:auto}
+.dock.zoom .dock-body img{width:220%}
+#dockBottomMount .dock{height:min(44vh,400px);border-radius:24px 24px 0 0}
+.layout.has-dock~.bottom .bar{border-radius:0;box-shadow:none;border-top:1px solid var(--line)}
+
+dialog{border:0;border-radius:24px;background:var(--surface);color:var(--ink);padding:28px 24px 20px;width:calc(100% - 32px);max-width:400px;box-shadow:0 12px 40px var(--shadow)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{margin:0 0 8px;font-size:21px;line-height:1.35;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+#dlgBody{font-size:16px;color:var(--sub)}
+#dlgBody p+p{margin-top:8px}
+#dlgBody textarea,#dlgBody input{margin-top:14px;color:var(--ink)}
+#dlgBody textarea{min-height:160px}
+.dlg-btns{display:flex;flex-direction:column;gap:8px;margin-top:24px}
+.dlg-btns .btn{min-height:54px;font-size:17px;border-radius:16px}
+.dlg-btns.two{flex-direction:row-reverse}
+.dlg-btns.two .btn{flex:1}
+@keyframes sheet{from{transform:translateY(28px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:560px){
+  dialog{margin:auto 0 0;width:100%;max-width:none;border-radius:24px 24px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+  dialog[open]{animation:sheet .22s ease-out}
+}
+@media (prefers-reduced-motion:reduce){
+  .spin{animation:none;border-top-color:var(--blue);opacity:.6}
+  dialog[open]{animation:none}
+  .btn,.eater,.seg button,input[type=text],textarea,select{transition:none}
+  .btn:active,.eater:active{transform:none}
+}
+
+.filebtn{display:flex;align-items:center;justify-content:center;position:relative;text-align:center;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.filebtn[hidden]{display:none}
+.filebtn.is-off{opacity:.45;cursor:not-allowed;pointer-events:none}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+.item-check{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;line-height:1.4;margin-top:-2px}
+/* ---------- one step at a time ---------- */
+.top{position:sticky;top:0;z-index:6;background:var(--bg);padding:max(10px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
+.top-in,.steps{max-width:600px;margin:0 auto}
+.top-in{display:flex;align-items:center;gap:4px;min-height:44px}
+.top h1{flex:1;min-width:0;margin:0;font-size:18px;line-height:1.3;font-weight:700;letter-spacing:-.02em}
+.btn-plain{background:none;color:var(--sub);min-height:44px}
+.btn-line{background:var(--surface)}
+.steps{display:flex;gap:6px;margin-top:4px}
+.steps button{appearance:none;border:0;background:none;flex:1;min-width:0;min-height:44px;padding:4px 0 0;font-size:14px;font-weight:600;color:var(--sub);cursor:pointer;display:flex;flex-direction:column;gap:6px;justify-content:flex-end;white-space:nowrap}
+.steps button::after{content:"";height:4px;border-radius:4px;background:var(--line)}
+.steps button.done::after{background:var(--blue)}
+.steps button.warn::after{background:var(--red-ink)}
+.steps button.on{color:var(--ink);font-weight:700}
+.steps button.on::after{background:var(--accent)}
+@media (max-height:480px){.top{position:static}}
+.step{display:flex;flex-direction:column;gap:12px}
+.card h2{margin:0;font-size:22px;line-height:1.35;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.card h2:focus{outline:none}
+#cardAdj h2,#cardSend h2,#h-move,.has-items #h-receipt{font-size:18px}
+#side{display:none}
+body[data-step="4"] #side{display:flex}
+body:not([data-step="4"]) :is(#cardSend,#endBtns,#alerts){display:none}
+.has-items #cardReceipt{order:3}
+.has-items #cardReceipt .btn-primary:not([data-act="parse-paste"]){background:var(--blue-soft);color:var(--blue-ink)}
+.has-items #btnSample{display:none}
+#btnSample{align-self:center;min-height:44px}
+.linkish{min-height:44px}
+.banner span{flex:1 1 140px}
+.notice{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 6px 8px 16px}
+.notice span{flex:1 1 190px;min-width:0;padding:4px 0}
+.notice .btn{background:var(--surface)}
+
+/* receipt lines: one row each */
+.erows{display:flex;flex-direction:column;gap:8px}
+.erow{display:grid;grid-template-columns:minmax(0,1fr) 46px 92px 36px;gap:6px;align-items:center}
+.erow input[type=text]{min-height:48px;padding:8px 10px;font-size:16px;border-radius:12px}
+.erow .q{text-align:center;padding:8px 4px}
+.erow .p{text-align:right;font-weight:600}
+.erow .icon-btn{width:36px;height:48px}
+.erow-h{font-size:13px;color:var(--sub)}
+.erow-h span:nth-child(2){text-align:center}.erow-h span:nth-child(3){text-align:right;padding-right:10px}
+.erow.chk>input:first-child{box-shadow:inset 0 0 0 1.5px var(--red-ink)}
+.erow.chk>input:first-child:focus{box-shadow:inset 0 0 0 2px var(--blue)}
+.erow .item-check{grid-column:1/-1;margin:-4px 0 0}
+
+.pchip{padding:3px 4px 3px 13px}
+.pchip .pname{appearance:none;border:0;background:none;padding:0;min-height:40px;color:inherit;width:auto;height:auto;font-size:16px;border-radius:0;text-align:left}
+.pchip .px{width:38px;height:38px;background:none;font-size:19px}
+.quick{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--sub)}
+.quick .eater{min-height:44px;color:var(--ink)}
+.eater,.stepper,.stepper button{min-height:44px}
+.item.is-un{background:none;border:1.5px dashed var(--mute)}
+.item.is-un .eater:not(.on):not(.all){background:var(--fill)}
+.item-t{display:flex;align-items:baseline;gap:10px;font-size:17px;font-weight:700}
+.item-t span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.item-t small{font-size:14px;font-weight:500;color:var(--sub)}
+.unnote{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;color:var(--sub)}
+.unnote span{flex:1 1 150px}
+
+.res-tog{appearance:none;border:0;background:none;width:100%;padding:0;text-align:left;cursor:pointer;min-height:48px}
+.res-row{padding:12px 0}
+.chev{color:var(--mute);font-size:20px;line-height:1;flex:none;width:18px;text-align:center}
+
+.bar{display:flex;background:var(--surface);border-radius:24px 24px 0 0;box-shadow:0 -6px 24px var(--shadow);flex-direction:column;align-items:stretch;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));min-height:0}
+.bar-row{display:flex;gap:8px}
+.bar .btn{min-height:54px;font-size:17px;border-radius:16px}
+#nextBtn{flex:1}
+.live{display:flex;gap:14px;overflow-x:auto;white-space:nowrap;font-size:14px;color:var(--sub);scrollbar-width:none;padding:2px 0}
+.live::-webkit-scrollbar{display:none}
+.live b{color:var(--ink);font-size:15px}
+.live span{flex:none}
+
+@media (min-width:960px){
+  .top-in,.steps{max-width:1020px}
+  .layout{display:grid;grid-template-columns:minmax(0,600px) minmax(0,400px);gap:20px;max-width:1052px;align-items:start;justify-content:center}
+  #side{display:flex}
+  body[data-step="hist"] #side{display:none}
+  .col-out{position:sticky;top:100px;max-height:calc(100vh - 210px);overflow-y:auto;padding-bottom:8px}
+  .bottom{max-width:1052px}
+  .live{display:none!important}
+  .bar-row{justify-content:flex-end}
+  #nextBtn{flex:0 1 400px}
+  #dockSideMount .dock{height:min(50vh,520px);box-shadow:none}
+}
+</style>
+</head>
+<body data-step="1">
+<header class="top" id="top">
+  <div class="top-in">
+    <h1>영수증 정산기</h1>
+    <button type="button" class="btn btn-sm btn-plain" data-act="undo" id="undoBtn" disabled>되돌리기</button>
+    <button type="button" class="btn btn-sm btn-plain" data-act="goto-hist" id="histBtn">지난 기록</button>
+  </div>
+  <nav class="steps" id="steps" aria-label="정산 단계"></nav>
+</header>
+
+<div class="layout" id="layout">
+<main class="col col-in" id="main">
+
+  <div class="banner" id="sampleBanner" hidden>
+    <span>지금은 <b>예시</b>예요. 마음껏 눌러 보세요.</span>
+    <button type="button" class="btn btn-sm" data-act="clear-sample">내 영수증으로 시작</button>
+  </div>
+  <div class="banner" id="resumeBanner" hidden>
+    <span id="resumeMsg"></span>
+    <button type="button" class="btn btn-sm" data-act="reset">새 정산 시작</button>
+  </div>
+  <div class="status" id="aiStatus" hidden role="status">
+    <div class="spin" aria-hidden="true"></div><span id="aiMsg">영수증을 읽는 중</span>
+    <button type="button" class="btn btn-sm" data-act="cancel-ai">취소</button>
+  </div>
+  <div class="notice" id="notice" hidden role="status"><span id="noticeMsg"></span><button type="button" class="btn btn-sm" id="noticeBtn" data-act="goto-receipt" hidden>영수증 확인</button><button type="button" class="icon-btn" data-act="notice-close" aria-label="안내 닫기">×</button></div>
+
+  <!-- 1. 영수증 -->
+  <div class="step" data-step="1" id="step1">
+    <section class="card" aria-labelledby="h-receipt" id="cardReceipt">
+      <h2 id="h-receipt" tabindex="-1">영수증을 찍어 주세요</h2>
+      <div class="btn-row">
+        <label class="btn btn-primary btn-lg filebtn" id="btnCam" data-act="camera" role="button" tabindex="0" style="flex-basis:100%" hidden><span>영수증 찍기</span><input type="file" id="camInput" class="vh" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true"></label>
+        <label class="btn btn-primary btn-lg filebtn" id="btnPhoto" data-act="photo" role="button" tabindex="0" style="flex-basis:100%"><span>사진 고르기</span><input type="file" id="fileInput" class="vh" accept="image/*" tabindex="-1" aria-hidden="true"></label>
+        <button type="button" class="btn btn-weak" id="btnPaste" data-act="toggle-paste" aria-expanded="false" aria-controls="pasteBox">글자 붙여넣기</button>
+        <button type="button" class="btn btn-weak" data-act="add-item" id="btnType">직접 입력</button>
+      </div>
+      <div id="pasteBox" hidden>
+        <label class="field" for="pasteArea">한 줄에 메뉴, 수량, 금액 순서로 넣어 주세요</label>
+        <textarea id="pasteArea" placeholder="김치찌개  2  18,000&#10;공기밥  3  3,000&#10;쿠폰할인  -2,000&#10;결제금액  19,000"></textarea>
+        <div class="btn-row" style="margin-top:8px"><button type="button" class="btn btn-primary" data-act="parse-paste">메뉴 읽기</button></div>
+      </div>
+      <p class="hint" id="aiHint">사진은 메뉴를 읽기 위해 AI(Claude)로 전송돼요. 카드번호는 가리고 찍어 주세요.</p>
+      <button type="button" class="linkish" data-act="load-sample" id="btnSample">예시로 먼저 써 보기</button>
+    </section>
+
+    <section class="card" aria-labelledby="h-check" id="cardCheck" hidden>
+      <h2 id="h-check" tabindex="-1">메뉴와 금액이 맞나요?</h2>
+      <p class="hint" id="totalCheck"></p>
+      <div class="photo" id="photoStrip" hidden>
+        <img id="thumb" alt="올린 영수증 사진 미리보기">
+        <div class="photo-acts">
+          <button type="button" class="btn btn-sm" data-act="dock-toggle" id="dockBtn">원본과 비교</button>
+          <button type="button" class="btn btn-sm" data-act="photo-clear">사진 지우기</button>
+        </div>
+      </div>
+      <div class="erows" id="editList"></div>
+      <button type="button" class="btn btn-weak" data-act="add-item" id="btnAddItem">메뉴 추가</button>
+    </section>
+
+    <section class="card" aria-labelledby="h-adj" id="cardAdj" hidden>
+      <h2 id="h-adj">할인·추가 금액</h2>
+      <div class="adjs" id="adjList"></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-weak" data-act="add-adj" data-v="disc">할인 추가</button>
+        <button type="button" class="btn btn-weak" data-act="add-adj" data-v="extra">배달비·봉사료</button>
+      </div>
+      <dl class="ledger" id="ledger"></dl>
+      <label class="field" for="receiptTotal">영수증에 찍힌 결제 금액 (원)
+        <input type="text" class="num" id="receiptTotal" inputmode="numeric" placeholder="넣으면 맞는지 확인해요" autocomplete="off" style="text-align:right">
+      </label>
+    </section>
+  </div>
+
+  <!-- 2. 사람 -->
+  <div class="step" data-step="2" id="step2" hidden>
+    <section class="card" aria-labelledby="h-people">
+      <h2 id="h-people" tabindex="-1">누구와 먹었나요?</h2>
+      <div class="inline">
+        <input type="text" id="personName" maxlength="200" placeholder="이름 (쉼표로 여러 명)" autocomplete="off" enterkeyhint="done" aria-label="함께 먹은 사람 이름">
+        <button type="button" class="btn btn-weak" data-act="add-person">추가</button>
+      </div>
+      <div class="pchips" id="peopleList"></div>
+      <div id="quickPeople"></div>
+    </section>
+  </div>
+
+  <!-- 3. 고르기 -->
+  <div class="step" data-step="3" id="step3" hidden>
+    <section class="card" aria-labelledby="h-items" id="cardItems">
+      <h2 id="h-items" tabindex="-1">누가 무엇을 먹었나요?</h2>
+      <div class="seg seg-wide" role="group" aria-label="고르는 방식" id="viewSeg">
+        <button type="button" id="viewMenu" data-act="view" data-v="menu" class="on" aria-pressed="true">메뉴별로</button>
+        <button type="button" id="viewPerson" data-act="view" data-v="person" aria-pressed="false">한 명씩 돌아가며</button>
+      </div>
+      <div class="unnote" id="unNote" hidden></div>
+      <div class="items" id="itemList"></div>
+    </section>
+  </div>
+
+  <!-- 4. 보내기 -->
+  <div class="step" data-step="4" id="step4" hidden>
+    <section class="card" aria-labelledby="h-pay">
+      <h2 id="h-pay" tabindex="-1">누가 계산했나요?</h2>
+      <div class="eaters" id="payerList" role="group" aria-label="계산한 사람"></div>
+    </section>
+  </div>
+
+  <!-- 지난 기록 -->
+  <div class="step" data-step="hist" id="stepHist" hidden>
+    <section class="card" aria-labelledby="h-hist">
+      <h2 id="h-hist" tabindex="-1">지난 기록</h2>
+      <div id="histList"></div>
+      <p class="hint">기록은 이 브라우저에만 저장돼요.</p>
+    </section>
+    <section class="card" aria-labelledby="h-move">
+      <h2 id="h-move">다른 기기로 옮기기</h2>
+      <p class="hint">지금 정산을 코드로 복사해 다른 기기에 붙여넣으세요. 코드에는 계좌도 들어 있어요.</p>
+      <div class="btn-row">
+        <button type="button" class="btn" data-act="export">코드 복사</button>
+        <button type="button" class="btn" id="btnImport" data-act="toggle-import" aria-expanded="false" aria-controls="importBox">코드 붙여넣기</button>
+      </div>
+      <div id="importBox" hidden>
+        <label class="field" for="importArea">복사해 둔 코드</label>
+        <textarea id="importArea" placeholder="RS2. 로 시작하는 코드"></textarea>
+        <div class="btn-row" style="margin-top:8px"><button type="button" class="btn btn-primary" data-act="import">가져오기</button></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<aside class="col col-out" id="side" aria-label="정산 결과">
+  <div id="dockSideMount"></div>
+  <section class="card" id="cardResult" aria-label="정산 결과">
+    <div class="alerts" id="alerts"></div>
+    <div id="result"></div>
+  </section>
+  <section class="card" id="cardSend" aria-labelledby="h-send">
+    <h2 id="h-send">보낼 내용</h2>
+    <label class="field" for="account">받을 계좌 (선택)
+      <input type="text" id="account" maxlength="80" placeholder="예: ○○은행 123-456-789012 홍길동" autocomplete="off">
+    </label>
+    <button type="button" class="btn btn-sm btn-weak" id="lastAccount" data-act="use-account" hidden></button>
+    <label class="field" for="title">정산 이름 (선택)
+      <input type="text" id="title" maxlength="60" placeholder="예: 12/3 고깃집 1차" autocomplete="off">
+    </label>
+    <div class="field">금액 단위
+      <div class="seg" role="group" aria-label="금액 단위" id="unitSeg">
+        <button type="button" data-act="unit" data-v="1">1원</button>
+        <button type="button" data-act="unit" data-v="10">10원</button>
+        <button type="button" data-act="unit" data-v="100">100원</button>
+      </div>
+      <p class="hint" id="unitHint"></p>
+    </div>
+    <div class="field">메시지
+      <div class="seg" role="group" aria-label="메시지에 넣을 내용" id="msgSeg">
+        <button type="button" data-act="msg" data-v="sum">금액만</button>
+        <button type="button" data-act="msg" data-v="detail">메뉴까지</button>
+      </div>
+    </div>
+  </section>
+  <div class="btn-row" id="endBtns">
+    <button type="button" class="btn btn-line" data-act="copy" id="copyBtn">복사하기</button>
+    <button type="button" class="btn btn-line" data-act="save-hist">기록에 저장</button>
+    <button type="button" class="btn btn-line" data-act="reset">새 정산 시작</button>
+  </div>
+</aside>
+</div>
+
+<p class="foot">전공멘토링 · 영수증 정산기 v0.9</p>
+
+<div class="bottom" id="bottom">
+  <div class="toast" id="toast" hidden role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" class="btn btn-sm" id="toastBtn" hidden>되돌리기</button></div>
+  <div id="dockBottomMount">
+    <aside class="dock" id="dock" hidden aria-label="원본 영수증 사진">
+      <div class="dock-head"><strong>원본 영수증</strong>
+        <button type="button" class="btn btn-sm" data-act="dock-zoom" id="zoomBtn" aria-pressed="false">크게</button>
+        <button type="button" class="btn btn-sm" data-act="dock-toggle">닫기</button>
+      </div>
+      <div class="dock-body"><img id="dockImg" alt="올린 영수증 사진"></div>
+    </aside>
+  </div>
+  <div class="bar" id="bar" hidden>
+    <div class="live num" id="live" hidden aria-label="지금까지 계산한 금액" tabindex="0"></div>
+    <div class="bar-row">
+      <button type="button" class="btn" data-act="prev" id="prevBtn">이전</button>
+      <button type="button" class="btn btn-primary" data-act="next" id="nextBtn">다음</button>
+    </div>
+  </div>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <h3 id="dlgTitle"></h3>
+  <div id="dlgBody"></div>
+  <div class="dlg-btns" id="dlgBtns"></div>
+</dialog>
+
+<script>
+'use strict';
+/*@core-begin*/
+/* ---------- pure logic: no DOM below this line until @core-end ---------- */
+const PALETTE=['#12694a','#a8431a','#3f57b0','#8a3f93','#7d6210','#0f6f78','#b03660','#4c6a1e','#5b4bb5','#8f4a2b'];
+const LIMITS={people:30,items:120,adj:20,name:40,pname:20};
+
+function num(n){return Math.round(n).toLocaleString('ko-KR');}
+function won(n){return num(n)+'원';}
+function toInt(v,max){
+  if(typeof v==='string')v=v.replace(/[^\d.]/g,'');
+  v=Math.round(Number(v));
+  return Number.isFinite(v)&&v>0?Math.min(v,max):0;
+}
+function toPct(v,max){
+  if(typeof v==='string')v=v.replace(/[^\d.]/g,'');
+  v=Math.round(Number(v)*100)/100;
+  return Number.isFinite(v)&&v>0?Math.min(v,max):0;
+}
+function gcd(a,b){while(b){const t=a%b;a=b;b=t;}return a||1;}
+function fracText(l){
+  if(l.k<=1)return '';
+  const g=gcd(l.w,l.W);
+  return ' ('+(l.w/g)+'/'+(l.W/g)+')';
+}
+function blankState(){
+  return {v:2,title:'',people:[],items:[],adj:[],receiptTotal:null,payer:null,account:'',unit:1,done:{},sample:false,uid:1};
+}
+
+/* Accepts anything (saved state, a pasted code, a v0.1 state) and returns a clean state or null. */
+function sanitizeState(raw){
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;
+  const str=(v,max)=>(typeof v==='string'?v:'').replace(/[\u0000-\u001f\u007f]/g,' ').slice(0,max).trim();
+  const S=blankState();let uid=1;
+  const pmap=new Map(),imap=new Map();
+  S.title=str(raw.title,60);
+  for(const p of (Array.isArray(raw.people)?raw.people:[]).slice(0,LIMITS.people)){
+    if(!p||typeof p!=='object')continue;
+    const name=str(p.name,LIMITS.pname);if(!name)continue;
+    const id=uid++;pmap.set(String(p.id),id);
+    const c=Number.isInteger(p.c)&&p.c>=0?p.c%PALETTE.length:S.people.length%PALETTE.length;
+    S.people.push({id,name,c});
+  }
+  for(const it of (Array.isArray(raw.items)?raw.items:[]).slice(0,LIMITS.items)){
+    if(!it||typeof it!=='object')continue;
+    const id=uid++;imap.set(String(it.id),id);
+    const eaters={},src=it.eaters;
+    if(Array.isArray(src)){for(const e of src){const pid=pmap.get(String(e));if(pid)eaters[pid]=1;}}
+    else if(src&&typeof src==='object'){for(const k of Object.keys(src)){const pid=pmap.get(k),w=toInt(src[k],99);if(pid&&w)eaters[pid]=w;}}
+    S.items.push({id,name:str(it.name,LIMITS.name),qty:toInt(it.qty,999)||1,price:toInt(it.price,99999999),eaters});
+    if(it.chk)S.items[S.items.length-1].chk=1;
+  }
+  const pushAdj=a=>{
+    if(!a||typeof a!=='object'||S.adj.length>=LIMITS.adj)return;
+    const kind=a.kind==='extra'?'extra':'disc',unit=a.unit==='pct'?'pct':'won';
+    let mode=a.mode;
+    if(kind==='disc'){if(mode!=='equal'&&mode!=='item')mode='prop';}
+    else if(mode!=='prop')mode='equal';
+    const val=unit==='pct'?toPct(a.val,kind==='disc'?100:1000):toInt(a.val,99999999);
+    S.adj.push({id:uid++,kind,name:str(a.name,30),val,unit,mode,itemId:mode==='item'?(imap.get(String(a.itemId))||null):null,src:a.src==='receipt'?'receipt':''});
+  };
+  if(Array.isArray(raw.adj))raw.adj.forEach(pushAdj);
+  else if(raw.disc&&typeof raw.disc==='object')pushAdj({kind:'disc',val:raw.disc.val,unit:raw.disc.type==='pct'?'pct':'won',mode:'prop'});
+  S.adj=S.adj.filter(a=>a.val>0||Array.isArray(raw.adj));
+  S.receiptTotal=toInt(raw.receiptTotal,999999999)||null;
+  S.payer=pmap.get(String(raw.payer))||null;
+  S.account=str(raw.account,80);
+  S.unit=[1,10,100].includes(raw.unit)?raw.unit:1;
+  if(raw.done&&typeof raw.done==='object'&&!Array.isArray(raw.done)){
+    for(const k of Object.keys(raw.done)){const pid=pmap.get(k);if(pid&&raw.done[k])S.done[pid]=true;}
+  }
+  S.sample=raw.sample===true;
+  S.uid=uid;
+  return S;
+}
+
+/* The settlement. Returns null until there is at least one person and one priced item. */
+function compute(S){
+  const P=S.people,n=P.length,items=S.items.filter(it=>it.price>0);
+  if(!n||!items.length)return null;
+  const ids=P.map(p=>p.id),adjAmt={},itemDisc={};
+  for(const a of S.adj){
+    if(a.kind!=='disc'||a.mode!=='item')continue;
+    const it=items.find(i=>i.id===a.itemId);
+    if(!it||!(a.val>0)){adjAmt[a.id]=0;continue;}
+    const amt=Math.min(a.unit==='pct'?it.price*a.val/100:a.val,it.price);
+    adjAmt[a.id]=amt;itemDisc[it.id]=(itemDisc[it.id]||0)+amt;
+  }
+  const acc={};ids.forEach(id=>{acc[id]={sub:0,lines:[]};});
+  const unassigned=[],explicit=new Set();
+  let sumOrig=0,sumEff=0,itemDiscTotal=0;
+  for(const it of items){
+    const d=Math.min(itemDisc[it.id]||0,it.price),eff=it.price-d;
+    sumOrig+=it.price;sumEff+=eff;itemDiscTotal+=d;
+    let ws=ids.map(id=>Math.max(0,Number(it.eaters&&it.eaters[id])||0));
+    let W=ws.reduce((a,b)=>a+b,0);
+    const un=W<=0;
+    if(un){ws=ids.map(()=>1);W=n;unassigned.push(it);}
+    const k=ws.filter(w=>w>0).length;
+    ids.forEach((id,i)=>{
+      if(ws[i]<=0)return;
+      if(!un)explicit.add(id);
+      const amt=eff*ws[i]/W;
+      acc[id].sub+=amt;
+      acc[id].lines.push({itemId:it.id,name:it.name||'이름 없는 메뉴',amt,w:ws[i],W,k,un,disc:d>0});
+    });
+  }
+  let Dp=0,De=0,Ep=0,Ee=0;
+  for(const a of S.adj){
+    if(a.kind==='disc'&&a.mode==='item')continue;
+    if(!(a.val>0)){adjAmt[a.id]=0;continue;}
+    const amt=a.unit==='pct'?sumEff*a.val/100:a.val;
+    adjAmt[a.id]=amt;
+    if(a.kind==='disc'){if(a.mode==='equal')De+=amt;else Dp+=amt;}
+    else if(a.mode==='prop')Ep+=amt;else Ee+=amt;
+  }
+  let over=false;
+  if(Dp+De>sumEff+1e-9){over=true;const f=sumEff/(Dp+De);Dp*=f;De*=f;}
+  const rows=P.map(p=>{
+    const a=acc[p.id],share=sumEff>0?a.sub/sumEff:1/n;
+    const disc=Dp*share+De/n,extra=Ep*share+Ee/n;
+    return {p,sub:a.sub,disc,extra,fin:a.sub-disc+extra,final:0,lines:a.lines};
+  });
+  /* an equal-split discount can exceed a light eater's share: nobody goes below zero, the rest absorb it */
+  for(let guard=0;guard<n;guard++){
+    const neg=rows.filter(r=>r.fin<-1e-9);if(!neg.length)break;
+    let deficit=0;
+    neg.forEach(r=>{deficit-=r.fin;r.disc+=r.fin;r.fin=0;});
+    const pos=rows.filter(r=>r.fin>1e-9),ps=pos.reduce((s,r)=>s+r.fin,0);
+    if(!(ps>0))break;
+    pos.forEach(r=>{const t=deficit*r.fin/ps;r.disc+=t;r.fin-=t;});
+  }
+  const T=Math.max(0,Math.round(sumEff-(Dp+De)+Ep+Ee));
+  const u=[1,10,100].includes(S.unit)?S.unit:1;
+  const pi=rows.findIndex(r=>r.p.id===S.payer);
+  /* The amounts always add up to exactly T. With a payer, everyone else pays a clean amount (people who ate the same pay the
+     same) and what is left over goes into the payer's own share. Without one, it goes to the largest remainders; "tail" is the
+     part smaller than the unit, which one person has to take. */
+  let tail=null;
+  if(pi>=0){
+    const settle=fn=>{let s=0;rows.forEach((r,i)=>{if(i===pi)return;r.final=fn(r.fin/u)*u;s+=r.final;});return s;};
+    let others=settle(x=>Math.round(x));
+    if(T-others<0)others=settle(x=>Math.floor(x+1e-9));
+    rows[pi].final=Math.max(0,T-others);
+  }else{
+    let rest=T;
+    rows.forEach(r=>{r.final=Math.floor(r.fin/u+1e-9)*u;rest-=r.final;});
+    const order=rows.map((r,i)=>({i,f:r.fin-r.final})).sort((a,b)=>b.f-a.f||a.i-b.i);
+    let j=0;
+    for(;rest>=u;j++,rest-=u)rows[order[j%n].i].final+=u;
+    if(rest>0){const r=rows[order[j%n].i];r.final+=rest;tail={id:r.p.id,amt:rest};}
+    for(j=0;rest<0&&j<n*4;j++){const r=rows[order[n-1-(j%n)].i];if(r.final>0){r.final--;rest++;}}
+  }
+  const noPick=explicit.size?P.filter(p=>!explicit.has(p.id)):[];
+  const mismatch=S.receiptTotal!=null&&S.receiptTotal!==T?S.receiptTotal-T:0;
+  return {rows,sumOrig,sumEff,discTotal:itemDiscTotal+Dp+De,extraTotal:Ep+Ee,target:T,u,tail,
+    unassigned,noPick,over,mismatch,adjAmt,payerId:pi>=0?S.payer:null};
+}
+
+/* Pasted receipt text -> {items, discount, total}. Lines look like "name [unit] [qty] amount". */
+function parseReceiptText(txt){
+  const out={store:'',date:'',items:[],discount:0,total:null};
+  /* labels are compared with their spaces taken out, because receipts print them spread out ("합  계", "부 가 세") */
+  const SKIP=/부가세|부가가치세|과세|면세|공급가|소계|거스름|받은|현금|카드|승인|포인트|적립|잔액|사업자|전화|주소|일시|번호|주문금액|상품금액|상품합계|판매금액|대표|가맹점|단말기|할부|영수증|매출|객수|테이블|담당|계산원|캐셔|유효기간|교환|환불/;
+  const SKIPLATIN=/(^|[^A-Za-z])(TEL|POS|VAT|FAX)(?![A-Za-z])/i;
+  const TOTAL1=/결제금액|받을금액|청구금액|결제합계|합계금액|결제대상|실결제|최종결제|총결제|결제할금액|내실금액/;
+  const TOTAL2=/합계|총액|총계|total|총구매액|구매금액|총금액|판매합계|판매총액/i;
+  const DISC=/할인|쿠폰|D\/?C|에누리|discount/i;
+  const DISCSUM=/할인(금액)?(합계|총액|계$)|총할인/;
+  const HEAD=/단가|수량|금액|상품명|메뉴명|품명|품목/;
+  /* an address ("서울시 강남구 테헤란로 123") or a masked card or phone number is not a menu, whatever number the line ends with */
+  const NOTMENU=/[가-힣]+(특별시|광역시|시|도)\s+[가-힣]+(시|군|구)(\s|$)|[가-힣]+(시|군|구)\s+[가-힣0-9]+(동|로|길|읍|면|가)(\s|$)|\*{2,}|\d{2,}-\d{2,}/;
+  /* list numbers, tax stars and the marks printed before an option line ("ㄴ 샷추가", "└ 샷추가", "+ 샷추가") are not part of the name */
+  const tidy=s=>s.replace(/^\d{1,3}[.)]?\s+(?=\D)/,'').replace(/^\d{4}\s+(?=[가-힣])/,'').replace(/^[*#\-·\s]+|[*#\-·:\s]+$/g,'').replace(/^(?:[ㄴ└+>]\s*|L\s+)(?=[가-힣])/,'').slice(0,LIMITS.name);
+  /* a product code (a barcode number, perhaps with a misread sign in it) is not a name */
+  const isCode=s=>{const z=s.replace(/[^0-9A-Za-z가-힣]/g,'');return z.length>=8&&!/[가-힣]/.test(z)&&/\d{5,}/.test(z)&&z.replace(/\D/g,'').length>=z.length*0.7;};
+  const zeros=s=>s.length-s.replace(/0+$/,'').length;
+  const keyOf=s=>spacedLabel(s)||labelKey(s.replace(/\s+/g,''));
+  const skip=(name,key)=>SKIP.test(key)||SKIPLATIN.test(name);
+  const cand=[],items=[],seen=new Set();
+  let pend='',prev=null,discSum=0;
+  for(const raw of String(txt).split(/\r?\n/)){
+    const line=raw.replace(/[₩￦]/g,' ').replace(/(\d)\s*원(?=\s|$)/g,'$1').replace(/\s+/g,' ').trim();
+    if(!line)continue;
+    const toks=line.split(' '),nums=[];
+    while(toks.length){
+      const t=toks[toks.length-1];
+      if(t==='-'&&nums.length){nums[0].neg=true;toks.pop();continue;}
+      const m=/^(-?)([x×*]?)(\d{1,3}(?:,\d{3})+|\d+)(개|ea|인분|잔|병)?$/i.exec(t);
+      if(!m){
+        /* digits and commas that do not make a number ("15,0001": two columns run together): unreadable, and not part of the name.
+           A decimal ("1.25L" read as "1.251") is left in the name. */
+        if(nums.length&&/^\d[\d,]*$/.test(t)&&t.includes(',')){toks.pop();continue;}
+        break;
+      }
+      nums.unshift({v:parseInt(m[3].replace(/,/g,''),10),neg:m[1]==='-',mark:!!(m[2]||m[4]),unit:!!m[4],c:m[3].includes(','),raw:t});
+      toks.pop();
+    }
+    /* "치즈볼 5개  1  5,000": a count with its unit in front of quantity and amount belongs to the name */
+    if(nums.length===3&&nums[0].unit&&nums[0].v*nums[1].v!==nums[2].v)toks.push(nums.shift().raw);
+    let name=tidy(toks.join(' '));
+    if(isCode(name))name='';
+    let key=keyOf(name);
+    if(!nums.length){
+      /* text only: it may be the name half of an item printed on two lines (name above, amounts below) */
+      prev=null;
+      pend=name&&/[가-힣A-Za-z]/.test(name)&&!skip(name,key)&&!(HEAD.test(key)&&!TOTAL1.test(key)&&!TOTAL2.test(key))&&!NOTMENU.test(name)?name:'';
+      continue;
+    }
+    const held=pend,was=prev,last=nums[nums.length-1],comma=nums.some(x=>x.c),own=!!name;
+    pend='';prev=null;seen.add(last.v);
+    if(!name&&(nums.length>=2||last.c)){
+      if(held)name=held;
+      /* the line above ended in a bare number ("삼겹살 600" misread, "코카콜라 500"): it was the name, not an item of its own */
+      else if(was){name=was.text;if(was.idx>=0)items.splice(was.idx,1);}
+      key=keyOf(name);
+    }
+    if(DISCSUM.test(key)){discSum=Math.max(discSum,last.v);continue;}
+    if(TOTAL1.test(key)){cand.push({pri:1,v:last.v});continue;}
+    if(TOTAL2.test(key)&&!DISC.test(key)){cand.push({pri:2,v:last.v});continue;}
+    if(!name||skip(name,key)||NOTMENU.test(name))continue;
+    if(DISC.test(key)||last.neg){if(last.v>0)out.discount+=last.v;continue;}
+    let qty=1,price=last.v;
+    const b=nums.length>=2?nums[nums.length-2]:null,a=nums.length>=3?nums[nums.length-3]:null;
+    if(own&&!comma)prev={text:tidy(line),idx:-1};
+    /* unit price x quantity should give the amount; when a single digit disagrees one of them was misread: keep the rounder figure */
+    if(a&&b&&price>=100&&a.v*b.v!==price&&((a.v>=100&&b.v>=1&&b.v<=99)||(b.v>=100&&a.v>=1&&a.v<=99))){
+      const x=String(a.v*b.v),y=String(price);let diff=0;
+      if(x.length===y.length){for(let i=0;i<x.length;i++)if(x[i]!==y[i])diff++;if(diff===1&&zeros(x)>zeros(y))price=a.v*b.v;}
+    }
+    if(a&&b&&a.v*b.v===price&&b.v<=999&&!a.mark)qty=b.v;
+    else if(a&&b&&a.v*b.v===price&&a.v<=999)qty=a.v;
+    else if(b){
+      if(b.mark)qty=b.v;
+      else if(b.v===price)qty=1;
+      else if(price<100&&b.v>=100&&!last.mark){qty=price;price=b.v*qty;}
+      else if(last.mark&&b.v>=100){qty=price;price=b.v*qty;}
+      else if(b.v<=99&&price>=100)qty=b.v;
+      else if(b.v>=100&&price%b.v===0&&price/b.v<=99)qty=price/b.v;
+    }
+    if(price<100||price>50000000||qty<1||qty>999)continue;
+    if(price<1000&&price%10&&!comma)continue;                              /* "… 123": a street or table number, not a price */
+    items.push({name,qty,price,comma});
+    if(prev)prev.idx=items.length-1;
+  }
+  if(!out.discount&&discSum)out.discount=discSum;
+  /* when the receipt writes its amounts with commas, a long bare number (an approval or serial number) is not one of them */
+  const big=items.filter(i=>i.price>=1000),withComma=big.filter(i=>i.comma).length;
+  const strict=withComma>=2&&withComma>big.length/2;
+  let kept=items.filter(i=>!(strict&&i.price>=1000&&!i.comma)).slice(0,LIMITS.items);
+  /* a total line whose label was misread turns up as one more "menu": drop it when that makes the menus add up to the total */
+  const D=out.discount,sum=arr=>arr.reduce((t,i)=>t+i.price,0),T=cand.map(c=>c.v).filter(v=>v>0),fits=v=>T.includes(v)||T.includes(v-D);
+  if(T.length&&!fits(sum(kept))){
+    const V=new Set();for(const t of T){V.add(t);V.add(t-D);V.add(t+D);}
+    const rest=kept.filter(i=>!V.has(i.price));
+    if(rest.length&&rest.length<kept.length&&fits(sum(rest)))kept=rest;
+  }
+  out.items=kept.map(i=>({name:i.name,qty:i.qty,price:i.price}));
+  if(cand.length){
+    const best=Math.min(...cand.map(c=>c.pri));
+    const pool=cand.filter(c=>c.pri===best);
+    out.total=pool[pool.length-1].v||null;
+  }
+  /* "합계" may be the amount before the discount: when the amount after it is printed as well, that one was paid */
+  const S=sum(kept);
+  if(D>0&&out.total===S&&seen.has(S-D))out.total=S-D;
+  return out;
+}
+
+/* What the AI returned is untrusted: coerce every field. */
+function normalizeAI(res){
+  const out={store:'',date:'',items:[],discount:0,total:null};
+  if(!res||typeof res!=='object'||Array.isArray(res))return out;
+  const clean=(v,max)=>(typeof v==='string'?v:'').replace(/[\u0000-\u001f\u007f]/g,' ').trim().slice(0,max);
+  out.store=clean(res.store,30);
+  out.date=typeof res.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(res.date)?res.date:'';
+  for(const it of (Array.isArray(res.items)?res.items:[]).slice(0,LIMITS.items)){
+    if(!it||typeof it!=='object')continue;
+    const name=clean(it.name,LIMITS.name),price=toInt(it.price,50000000);
+    if(!name||!price)continue;
+    out.items.push({name,qty:toInt(it.qty,999)||1,price});
+  }
+  out.discount=toInt(typeof res.discount==='number'?Math.abs(res.discount):res.discount,50000000);
+  out.total=toInt(res.total,999999999)||null;
+  return out;
+}
+/* On-device recognition makes characteristic slips: 18.000 for 18,000, a stray space inside a number,
+   a letter that looks like a digit, leader dots between name and price, full-width letters, and stray marks
+   picked up from whatever lies beside the receipt. Fix those before parsing. */
+function cleanOcrText(t){
+  const NUM=/^-?\d{1,3}(?:,\d{3})+$|^-?\d+$/;
+  const junk=x=>!/[0-9A-Za-z가-힣]/.test(x);
+  return String(t==null?'':t).replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/　/g,' ').split(/\r?\n/).map(line=>{
+    let s=line.replace(/[|¦_~`^«»“”‘’"]/g,' ').replace(/[.·…]{2,}|[-—–]{2,}|={2,}/g,' ');
+    /* 18.000 and "9 ,000" are 18,000 and 9,000. But "1.251" with one full stop and no 0 at the end is not an amount in won:
+       it is a decimal with something misread after it (1.25L), and is left for the name. */
+    s=s.replace(/(\d)\s*([.,])\s*(?=\d{3}(?!\d))/g,'$1$2').replace(/(^|\s)(-?\d{1,3}(?:[.,]\d{3})+)(?=\s|$|원)/g,(m,a,tok)=>
+      a+(tok.split('.').length===2&&!tok.includes(',')&&!/0$/.test(tok)?tok:tok.replace(/\./g,','))).replace(/(\d) 000(?!\d)/g,'$1,000');
+    s=s.replace(/(^|\s)(-?)([\dOoQDlIBSsZzㅇㅣ]{1,3}(?:,[\dOoQDlIBSsZzㅇㅣ]{3})+)(?=\s|$|원)/g,(m,a,neg,tok)=>
+      a+neg+tok.replace(/[OoQDㅇ]/g,'0').replace(/[lIㅣ]/g,'1').replace(/B/g,'8').replace(/[Ss]/g,'5').replace(/[Zz]/g,'2'));
+    const toks=s.split(/\s+/).filter(Boolean);
+    while(toks.length&&junk(toks[0]))toks.shift();
+    while(toks.length&&junk(toks[toks.length-1]))toks.pop();
+    /* after an amount, a leftover mark of one or two characters (a tax flag, a scrap of the table) is not part of the line */
+    while(toks.length>=2&&!/\d/.test(toks[toks.length-1])&&toks[toks.length-1].length<=2&&NUM.test(toks[toks.length-2])){
+      toks.pop();while(toks.length&&junk(toks[toks.length-1]))toks.pop();
+    }
+    return toks.join(' ');
+  }).filter(Boolean).join('\n');
+}
+
+/* ---------- words seen on receipts, used to mend a single misread stroke in a name ---------- */
+const LEXICON=new Set(('찌개 전골 볶음 볶음밥 덮밥 비빔밥 돌솥비빔밥 돌솥 국밥 정식 백반 한정식 구이 조림 튀김 무침 수육 보쌈 족발 갈비 갈비찜 갈비살 불고기 삼겹살 오겹살 목살 항정살 가브리살 갈매기살 등심 안심 채끝 살치살 차돌박이 차돌 대패 우삼겹 곱창 막창 대창 양곱창 양념 후라이드 프라이드 간장 마늘 순살 반반 치킨 통닭 닭갈비 닭발 닭강정 닭볶음탕 닭도리탕 찜닭 삼계탕 백숙 오리 훈제 한우 한돈 육회 육사시미 사시미 모듬 모둠 세트 곱빼기 추가 사리 공기밥 공깃밥 누룽지 계란찜 계란말이 계란 달걀 후라이 김치 깍두기 된장 청국장 순두부 부대 고추장 쌈장 비지 콩나물 시래기 우거지 해장국 설렁탕 곰탕 갈비탕 감자탕 추어탕 육개장 매운탕 알탕 대구탕 동태 북어 황태 미역국 떡국 만두 만둣국 물만두 군만두 찐만두 왕만두 칼국수 수제비 잔치국수 국수 냉면 물냉면 비빔냉면 막국수 쫄면 라면 우동 짜장면 자장면 짜장 짬뽕 탕수육 볶음면 쌀국수 파스타 스파게티 피자 리조또 스테이크 샐러드 돈까스 돈가스 치즈 카레 오므라이스 김밥 참치 떡볶이 순대 어묵 오뎅 라볶이 김말이 주먹밥 컵밥 도시락 삼각김밥 샌드위치 햄버거 버거 감자튀김 감자 고구마 핫도그 토스트 와플 크로플 플레인 케이크 치즈케이크 티라미수 마카롱 쿠키 스콘 베이글 머핀 식빵 크루아상 도넛 붕어빵 호떡 빙수 팥빙수 아이스크림 젤라또 요거트 요구르트 푸딩 타르트 브라우니 카스테라 롤케이크 소금빵 크림 생크림 '
++'광어 우럭 연어 방어 새우 대하 오징어 낙지 쭈꾸미 주꾸미 문어 조개 전복 장어 고등어 갈치 꽁치 삼치 조기 굴비 명태 생선 해물 해물파전 파전 부추전 김치전 감자전 빈대떡 모듬전 해물탕 해물찜 아구찜 아귀찜 조개구이 조개찜 회덮밥 초밥 스시 물회 멍게 해삼 산낙지 꼬막 홍합 골뱅이 대게 꽃게 게장 간장게장 양념게장 새우장 '
++'제육 제육볶음 오징어볶음 낙지볶음 김치볶음밥 새우볶음밥 잡채 잡채밥 불백 뚝배기 쌈밥 보리밥 영양밥 곤드레 나물 비빔 육전 동그랑땡 두부 두부김치 도토리묵 묵사발 소면 계란탕 김치말이 열무 열무국수 콩국수 메밀 메밀소바 소바 돈부리 가츠동 규동 텐동 라멘 교자 가라아게 타코야끼 오코노미야끼 야끼소바 마라탕 마라샹궈 꿔바로우 양꼬치 훠궈 깐풍기 유린기 고추잡채 양장피 팔보채 유산슬 잡탕밥 마파두부 '
++'아메리카노 에스프레소 카페라떼 라떼 라테 카푸치노 카페모카 카페 모카 바닐라 카라멜 캐러멜 마끼아또 마키아토 헤이즐넛 콜드브루 더치 커피 디카페인 샷추가 시럽 휘핑 녹차 말차 홍차 밀크티 얼그레이 캐모마일 페퍼민트 유자차 유자 레몬 자몽 청포도 복숭아 딸기 망고 블루베리 에이드 스무디 주스 쥬스 프라페 프라푸치노 초코 초콜릿 핫초코 우유 두유 생수 탄산수 사이다 콜라 제로 환타 식혜 수정과 아이스티 아이스 돌체 연유 아인슈페너 플랫화이트 '
++'소주 맥주 생맥주 막걸리 동동주 청하 백세주 복분자 매화수 하이볼 와인 위스키 사케 참이슬 처음처럼 진로 카스 테라 하이트 클라우드 켈리 한라산 좋은데이 이슬 후레쉬 '
++'코카콜라 펩시 스프라이트 칠성사이다 삼다수 바나나 컵라면 신라면 진라면 너구리 짜파게티 불닭볶음면 불닭 참치마요 전주비빔 비닐봉투 봉투 종량제 과자 사탕 젤리 캔커피 음료 이온음료 양파 대파 쪽파 고추 상추 깻잎 배추 당근 오이 호박 애호박 버섯 팽이버섯 느타리 표고 사과 포도 수박 참외 토마토 방울토마토 닭가슴살 소고기 돼지고기 다짐육 소시지 베이컨 즉석밥 휴지 물티슈 세제 멀티팩 송이 삼겹 '
++'배달팁 배달비 포장 일회용 수저 치즈볼 치즈스틱 콘샐러드 파닭 치킨무 웨지감자 어니언링 너겟 윙봉 '
++'돼지 돼지갈비 소갈비 생갈비 왕갈비 떡갈비 꽃등심 생삼겹 목심 사태 양지 도가니 도가니탕 꼬리곰탕 소머리 순대국 순댓국 뼈해장국 선지 내장 편육 머릿고기 닭꼬치 꼬치 어묵탕 오뎅탕 스팸 유부 유부초밥 우엉 단무지 라면사리 우동사리 당면 떡사리 치즈사리 수제 수제버거 치즈버거 더블 싱글 콤보 라지 레귤러 스몰 미디엄 사이즈 포테이토 텐더 스트립 닭다리 닭날개 통다리 핫윙 허니 허니버터 갈릭 크리스피 오리지널 스파이시 매운 순한 보통 한마리 반마리 두마리 '
++'서울우유 매일우유 요플레 밀크쉐이크 쉐이크 버블티 타피오카 흑당 달고나 토피넛 민트 민트초코 오레오 그린티 카모마일 루이보스 히비스커스 청귤 한라봉 매실 오미자 대추 생강 쌍화 미숫가루 '
++'단팥빵 크림빵 소보로 슈크림 모닝빵 바게트 치아바타 프레첼 휘낭시에 마들렌 까눌레 에그타르트 파이 애플파이 호두파이 핫바 소세지 구운계란 훈제란 초코바 아이스바 얼음컵 얼음 종이컵 나무젓가락 봉지 쇼핑백 라이터 건전지 마스크').split(' '));
+const WORDTAILS=new Set('탕 국 밥 면 전 찜 죽 떡 회 차 주 빵 볼 롤 살 즙'.split(' '));      /* one-syllable endings allowed after a known word */
+const LABELWORDS=new Set('합계 총계 총액 소계 부가세 결제금액 받을금액 받은금액 합계금액 총결제금액 결제대상금액 총구매액 주문금액 과세물품가액 면세물품가액 거스름돈 신용카드 카드결제 승인번호 카드번호 할인 쿠폰할인 행사할인 사업자번호 주문번호 현금 공급가액 판매금액 구매금액 총금액 청구금액'.split(' '));
+const H_CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',H_JUNG='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ',H_JONG=['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+/* strokes the recogniser confuses on small or faint print: a lost tick, a round letter read as a square one */
+const LOOKALIKE={ㅊ:'ㅈ',ㅈ:'ㅊㅅ',ㅅ:'ㅈ',ㅇ:'ㅁㅎ',ㅁ:'ㅇㅂ',ㅎ:'ㅇㅋ',ㅂ:'ㅁㅍ',ㅍ:'ㅂㄸ',ㄱ:'ㅋ',ㅋ:'ㄱㅎ',ㄷ:'ㅌㄴ',ㅌ:'ㄷㄹ',ㄴ:'ㄷㄹ',ㄹ:'ㄴㅌ',ㅐ:'ㅔ',ㅔ:'ㅐ',ㅏ:'ㅑㅣ',ㅑ:'ㅏ',ㅓ:'ㅕㅣ',ㅕ:'ㅓ',ㅗ:'ㅛㅡ',ㅛ:'ㅗ',ㅜ:'ㅠㅡ',ㅠ:'ㅜ',ㅡ:'ㅗㅜ',ㅣ:'ㅏㅓ',ㄲ:'ㄱ',ㄸ:'ㄷㅍ',ㅃ:'ㅂ',ㅆ:'ㅅ',ㅉ:'ㅈ'};
+/* every word that differs from w by one look-alike stroke */
+function lookalikes(w){
+  const out=[];
+  for(let i=0;i<w.length;i++){
+    const code=w.charCodeAt(i)-0xAC00;if(code<0||code>11171)continue;
+    const c=(code/588)|0,j=((code%588)/28)|0,t=code%28,put=(C,J,T)=>out.push(w.slice(0,i)+String.fromCharCode(0xAC00+(C*21+J)*28+T)+w.slice(i+1));
+    for(const a of LOOKALIKE[H_CHO[c]]||''){const k=H_CHO.indexOf(a);if(k>=0)put(k,j,t);}
+    for(const a of LOOKALIKE[H_JUNG[j]]||''){const k=H_JUNG.indexOf(a);if(k>=0)put(c,k,t);}
+    if(t)for(const a of LOOKALIKE[H_JONG[t]]||''){const k=H_JONG.indexOf(a);if(k>0)put(c,j,k);}
+  }
+  return out;
+}
+/* a known word, or known words in a row ("김치"+"찌개", "갈비"+"탕") */
+function knownWord(w,depth){
+  if(LEXICON.has(w))return true;
+  if((depth||0)>=3)return false;
+  for(let i=2;i<w.length;i++){
+    if(!LEXICON.has(w.slice(0,i)))continue;
+    const rest=w.slice(i);
+    if((rest.length===1&&WORDTAILS.has(rest))||(rest.length>=2&&knownWord(rest,(depth||0)+1)))return true;
+  }
+  return false;
+}
+/* mend one misread stroke when that turns an unknown word into exactly one known word */
+function repairWord(w){
+  if(w.length<2||knownWord(w))return w;
+  const one=lookalikes(w),hits=new Set(one.filter(x=>knownWord(x)));
+  if(hits.size===1)return [...hits][0];
+  if(hits.size||w.length<3)return w;
+  /* a longer word may have two strokes misread ("한무듬심" for 한우등심) */
+  const two=new Set();
+  for(const v of one)for(const x of lookalikes(v))if(knownWord(x)){two.add(x);if(two.size>1)return w;}
+  return two.size===1?[...two][0]:w;
+}
+/* a label printed spread out, with a syllable misread as something else: "합 Al" is 합계, "부 가 Al" is 부가세 */
+function spacedLabel(name){
+  const t=name.split(/\s+/).filter(Boolean);
+  if(t.length<2||t.length>8||!t.some(x=>/^[가-힣]$/.test(x))||!t.every(x=>/^[가-힣]$/.test(x)||(x.length<=2&&!/[가-힣\d]/.test(x))))return '';
+  const hits=[...LABELWORDS].filter(w=>w.length===t.length&&t.every((x,i)=>!/[가-힣]/.test(x)||x===w[i]));
+  return hits.length===1?hits[0]:'';
+}
+function labelKey(key){
+  if(LABELWORDS.has(key)||key.length<2||key.length>8||/[^가-힣]/.test(key))return key;
+  const hits=new Set(lookalikes(key).filter(x=>LABELWORDS.has(x)));
+  return hits.size===1?[...hits][0]:key;
+}
+const DRINKWORD=/라떼|라테|아메리카노|커피|모카|카푸치노|에스프레소|마끼아또|마키아토|콜드브루|더치|밀크티|에이드|스무디|주스|쥬스|초코|녹차|홍차|말차|유자|레몬|자몽/;
+/* sizes, units and tags that are legitimately not Korean */
+const PLAINBIT=/^(?:[(\[]?(?:ICE|ICED|HOT|L|R|M|S|XL|TALL|GRANDE|VENTI|SET|BIG|SMALL|LARGE|REGULAR|\d+(?:\.\d+)?(?:ML|L|G|KG|EA|P|PCS|개|입|구|인분|병|잔|캔|봉|팩|장|줄|마리|조각|알|쪽|판|근|인)|\d\+\d)[)\]]?|\d{1,2}|\d{1,2}0)$/i;
+/* the usual slips in the non-Korean bits of a name: units, sizes, ICE/HOT, 1+1 */
+function fixNameBits(s){
+  const dig=x=>x.replace(/[Oo]/g,'0').replace(/[Il]/g,'1').replace(/S/g,'5').replace(/B/g,'8').replace(/Z/g,'2');
+  s=s.replace(/\[\s*([1-3])\s*[t4+]\s*([1-3])\s*\]/g,'[$1+$2]');
+  s=s.replace(/(^|[\s(])([\dSOoIlBZ]*[\dSIlBZ][O0o]{1,2})(M[LlI1]|m[l1I])(?=[\s)]|$)/g,(m,a,n,u)=>a+dig(n)+(u[0]==='M'?'ML':'ml'));
+  s=s.replace(/(\d)m[1I](?=[\s)]|$)/g,'$1ml');
+  s=s.replace(/(^|[\s(])(\d{1,3}0)8(?=[\s)]|$)/g,'$1$2g');                       /* 6008 -> 600g, (1508) -> (150g) */
+  s=s.replace(/(^|\s)[iIl]L(?=[\s)]|$)/g,'$11L');
+  s=s.replace(/(^|[\s(])(\d\.\d{1,2})[1lI|.](?=[\s)]|$)/g,'$1$2L');               /* 1.251 -> 1.25L: a decimal on a receipt is a volume */
+  s=s.replace(/(^|[\s(])(\d{3,4})L(?=[\s)]|$)/g,'$1$2ML');                         /* 500L -> 500ML: nobody sells hundreds of litres */
+  s=s.replace(/\(\s*(?:[1Il]CE[D0]?|[Il1]C[E8])\s*\)/gi,m=>/[D0]\s*\)$/i.test(m)?'(ICED)':'(ICE)').replace(/\(\s*(?:H[O0][T7]|#[O0]T)\s*\)/gi,'(HOT)');
+  if(DRINKWORD.test(s))s=s.replace(/\(\s*[1lI]\s*\)/,'(ICE)').replace(/\(\s*[18l]{0,2}0[1l]\s*\)/,'(HOT)');
+  return s;
+}
+function repairName(name){return fixNameBits(name).replace(/[가-힣]{2,}/g,w=>repairWord(w));}
+/* true when nothing in the name looks doubtful: it has a known Korean word, every Korean word in it is known,
+   and the rest are plain sizes or units */
+function nameSure(name){
+  const runs=name.match(/[가-힣]+|[^가-힣\s]+/g)||[];let words=0;
+  for(const x of runs){
+    if(/[가-힣]/.test(x)&&x.length>=2){if(!knownWord(x))return false;words++;}
+  }
+  /* what is left of each piece after its Korean words must be a plain size or unit ("5개", "(150g)"), not a jumble ("24매L") */
+  for(const tok of name.split(/\s+/)){const rest=tok.replace(/[가-힣]{2,}/g,'');if(rest&&/[0-9A-Za-z가-힣]/.test(rest)&&!PLAINBIT.test(rest)&&!(rest.match(/[(\[][^()\[\]]*[)\]]|[^()\[\]]+/g)||[]).every(q=>PLAINBIT.test(q)||!/[0-9A-Za-z가-힣]/.test(q)))return false;}
+  return words>0;
+}
+/* no debris in it: Korean words (known or not) and plain sizes or units only */
+function nameTidy(name){
+  const runs=name.match(/[가-힣]+|[^가-힣\s]+/g)||[];
+  return runs.some(x=>/[가-힣]{2,}/.test(x))&&runs.every(x=>/[가-힣]/.test(x)||!/[A-Za-z0-9]/.test(x)||PLAINBIT.test(x));
+}
+/* One name read twice: a = with the Korean+English model, b = with the Korean model alone.
+   The mixed model sometimes spells a Korean word in Latin gibberish; the Korean model alone gets the word but garbles
+   sizes and units. Take the Korean words from b and the plain non-Korean tail from a. */
+function mergeNames(a,b){
+  a=fixNameBits(a);b=fixNameBits(b);
+  const sq=s=>s.replace(/\s+/g,''),isH=x=>/[가-힣]/.test(x),runs=s=>s.match(/[가-힣]+|[^가-힣\s]+/g)||[];
+  if(sq(a)===sq(b))return a;
+  const A=runs(a),B=runs(b);
+  const junkA=A.some(x=>!isH(x)&&/[A-Za-z]/.test(x)&&!PLAINBIT.test(x));
+  const hanB=B.filter(x=>isH(x)&&x.length>=2);
+  if(!hanB.length)return a;
+  if(!junkA){
+    /* both are Korean readings that differ: prefer the one made of known words */
+    const good=s=>(s.match(/[가-힣]{2,}/g)||[]).every(w=>knownWord(repairWord(w)));
+    if(!(good(b)&&!good(a)))return a;
+  }
+  /* the plain tail of a: sizes and units after the last doubtful run */
+  const ta=a.split(/\s+/).filter(Boolean);let i=ta.length;
+  while(i>0&&PLAINBIT.test(ta[i-1]))i--;
+  if(i>0&&i===ta.length){const m=/^(.*?)([(\[][^()\[\]가-힣]*[)\]])$/.exec(ta[i-1]);if(m&&PLAINBIT.test(m[2])){ta.splice(i-1,1,m[1],m[2]);}}   /* "…(ICE)" stuck to the word before it */
+  const tailA=ta.slice(i);
+  /* the Korean words of b: up to the end of its last real word; what follows is kept only when it is plain */
+  let end=0;for(const m of b.matchAll(/[가-힣]{2,}/g))end=m.index+m[0].length;
+  const head=b.slice(0,end).trim(),tailB=b.slice(end).split(/\s+/).filter(x=>x&&PLAINBIT.test(x));
+  const tail=(tailA.length?tailA:tailB).join(' ');
+  return tail?head+(/^[(\[]/.test(tail)?'':' ')+tail:head;
+}
+/* Several readings of the same photo -> one receipt. A reading is the recognised text, or {text, kor:true} when it was made
+   with the Korean model alone (given as plain strings, the second one is taken to be that). Items are paired across readings
+   by quantity and amount, in order; each name is merged, mended, and marked when the readings leave it doubtful. */
+function readReceipt(readings){
+  const R=readings.filter(x=>x!=null).map((x,i)=>typeof x==='string'?{text:x,kor:i===1,img:0}:x);
+  for(const r of R)r.p=parseReceiptText(cleanOcrText(r.text));
+  const sum=p=>p.items.reduce((t,i)=>t+i.price,0),fits=p=>p.total!=null&&p.items.length>0&&(sum(p)-p.discount===p.total||sum(p)===p.total);
+  const sq=s=>s.replace(/\s+/g,''),han=s=>(s.match(/[가-힣]/g)||[]).join('');
+  /* build on a reading whose menus add up to its total; among those, a mixed-model one first (its numbers are better) */
+  const base=R.find(r=>!r.kor&&fits(r.p))||R.find(r=>fits(r.p))||R.find(r=>!r.kor&&r.p.items.length)||R[0];
+  const X=base.p.items,n=X.length;
+  const alike=(p,q)=>{const u=han(p),v=han(q);if(!u||!v)return 0;let c=0;for(let i=0;i+1<u.length;i++)if(v.includes(u.substr(i,2)))c++;return u.length>1?c/(u.length-1):+(u===v);};
+  for(const r of R){
+    r.pair=new Map();r.used=new Map();if(r===base)continue;
+    const Y=r.p.items,m=Y.length,G=Array.from({length:n+1},()=>new Float32Array(m+1)),same=(i,j)=>X[i].qty===Y[j].qty&&X[i].price===Y[j].price;
+    for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--){
+      let v=Math.max(G[i+1][j],G[i][j+1]);
+      if(same(i,j))v=Math.max(v,G[i+1][j+1]+1+0.5*alike(X[i].name,Y[j].name));
+      G[i][j]=v;
+    }
+    for(let i=0,j=0;i<n&&j<m;){
+      if(same(i,j)&&Math.abs(G[i][j]-(G[i+1][j+1]+1+0.5*alike(X[i].name,Y[j].name)))<1e-4){r.pair.set(i,j);r.used.set(j,i);i++;j++;}
+      else if(G[i+1][j]>=G[i][j+1])i++;else j++;
+    }
+  }
+  const finish=s=>fixNameBits(repairName(s)).replace(/\s+/g,' ').trim().slice(0,LIMITS.name);
+  const items=X.map((it,bi)=>{
+    const mixed=[],kor=[];
+    for(const r of R){const nm=r===base?it.name:(r.pair.has(bi)?r.p.items[r.pair.get(bi)].name:null);if(nm!=null)(r.kor?kor:mixed).push({nm,img:r.img||0});}
+    /* every way of reading this name: each mixed reading on its own and joined with a Korean-only one; and which pictures say so */
+    const cands=[],votes=new Map(),pics=new Map();
+    const put=(c,img)=>{const k=sq(c);cands.push(c);votes.set(k,(votes.get(k)||0)+1);if(!pics.has(k))pics.set(k,new Set());pics.get(k).add(img);};
+    for(const a of mixed){put(finish(a.nm),a.img);for(const b of kor)put(finish(mergeNames(a.nm,b.nm)),a.img);}
+    if(!mixed.length)for(const b of kor)put(finish(b.nm),b.img);
+    const uniq=[...new Set(cands.map(sq))].map(k=>cands.find(c=>sq(c)===k));
+    const best=arr=>arr.sort((p,q)=>votes.get(sq(q))-votes.get(sq(p))||q.length-p.length)[0];
+    const good=uniq.filter(nameSure),skel=c=>(c.match(/[가-힣]{2,}/g)||[]).join(' ');
+    let name,check,open;
+    if(good.length===1){
+      name=good[0];
+      /* the same Korean words came with different sizes or units in another reading: the words are right, the rest is not certain */
+      check=open=uniq.some(c=>sq(c)!==sq(name)&&skel(c)===skel(name));
+    }
+    else if(good.length>1){name=best(good);check=open=true;}             /* several readings make sense, and they differ */
+    else{
+      /* no known words in it: always shown to the user; read again only while it looks like debris or the readings differ */
+      name=best(uniq);check=true;
+      open=!(nameTidy(name)&&mixed.length+kor.length>=2&&votes.get(sq(name))===cands.length);
+    }
+    return {name,qty:it.qty,price:it.price,check,open,at:bi};
+  });
+  const out={store:base.p.store,date:base.p.date,items,discount:base.p.discount,total:base.p.total};
+  for(const r of R)if(out.total==null&&r.p.total!=null)out.total=r.p.total;
+  /* a total line whose label was misread in this reading, found out through another reading's total */
+  if(out.total!=null){
+    const T=out.total,D=out.discount,S=sum(out);
+    if(S-D!==T&&S!==T){
+      const rest=items.filter(i=>i.price!==T&&i.price!==T-D&&i.price!==T+D),s2=rest.reduce((t,i)=>t+i.price,0);
+      if(rest.length&&rest.length<items.length&&(s2-D===T||s2===T)){items.length=0;items.push(...rest);}
+    }
+  }
+  /* a line one reading lost and another kept: take it when that makes the menus add up */
+  for(const r of R){
+    if(r===base)continue;
+    const S=sum(out),D=out.discount,T=out.total,ok=v=>T!=null&&(v-D===T||v===T);
+    if(T==null||ok(S))break;
+    const miss=r.p.items.map((o,k)=>({o,k})).filter(x=>!r.used.has(x.k)),all=miss.reduce((t,x)=>t+x.o.price,0);
+    const take=miss.length&&ok(S+all)?miss:miss.filter(x=>ok(S+x.o.price)).slice(0,1);
+    for(const x of take){
+      let after=-1;for(const [k,bi] of r.used)if(k<x.k&&bi>after)after=bi;
+      const name=finish(x.o.name);
+      items.push({name,qty:x.o.qty,price:x.o.price,check:!nameSure(name),open:false,at:after+0.5});
+    }
+    items.sort((p,q)=>p.at-q.at);
+  }
+  out.items=items.map(i=>({name:i.name,qty:i.qty,price:i.price,check:i.check}));
+  out.unsure=out.items.filter(i=>i.check).length;
+  out.open=items.filter(i=>i.open).length;
+  return out;
+}
+/* A phone photo of a receipt (RGBA bytes, changed in place) becomes a clean grey page for the recogniser.
+   - The paper's brightness is estimated around every pixel and divided out, so a shadow across the receipt
+     does not turn into a black patch when the recogniser separates print from paper.
+   - What is not paper is painted white so it cannot turn into stray characters: a surface far darker than the
+     paper, or darker and of another colour (a wooden table), unless it is reached from the paper through
+     gradual darkening (a shadow on the receipt itself).
+   - The tone range is set from the print found, so faint print still comes out dark.
+   Returns the share of the picture taken as paper. */
+function flattenLight(d,w,h){
+  const n=w*h,g=new Uint8Array(n);
+  for(let p=0,i=0;p<n;p++,i+=4)g[p]=(d[i]*299+d[i+1]*587+d[i+2]*114)/1000|0;
+  const c=Math.max(4,Math.round(Math.max(w,h)/50)),gw=Math.ceil(w/c),gh=Math.ceil(h/c),m=gw*gh;
+  /* per cell: the level only its brightest tenth exceeds (the paper, when there is print in the cell), and its colour */
+  const hi=new Float32Array(m),cr=new Float32Array(m),cg=new Float32Array(m),hist=new Uint32Array(256);
+  for(let gy=0;gy<gh;gy++)for(let gx=0;gx<gw;gx++){
+    hist.fill(0);let cnt=0,sr=0,sg=0,sb=0;const y1=Math.min(h,gy*c+c),x1=Math.min(w,gx*c+c);
+    for(let y=gy*c;y<y1;y++)for(let p=y*w+gx*c,e=y*w+x1,i=p*4;p<e;p++,i+=4){hist[g[p]]++;cnt++;sr+=d[i];sg+=d[i+1];sb+=d[i+2];}
+    let acc=0,v=255;for(const cut=cnt*0.1;v>0;v--){acc+=hist[v];if(acc>=cut)break;}
+    const k=gy*gw+gx,s=sr+sg+sb||1;hi[k]=Math.max(v,1);cr[k]=sr/s;cg[k]=sg/s;
+  }
+  const P=Float32Array.from(hi).sort()[Math.min(m-1,Math.floor(m*0.9))];
+  /* the paper's own colour: the least coloured quarter of the bright cells */
+  const sat=k=>Math.hypot(cr[k]-1/3,cg[k]-1/3),bright=[];
+  for(let k=0;k<m;k++)if(hi[k]>=0.6*P)bright.push(k);
+  bright.sort((a,b)=>sat(a)-sat(b));
+  let pr=0,pg=0;const take=Math.max(1,Math.ceil(bright.length/4));
+  for(let i=0;i<take;i++){pr+=cr[bright[i]];pg+=cg[bright[i]];}
+  pr/=take;pg/=take;
+  const tinted=k=>Math.hypot(cr[k]-pr,cg[k]-pg)>0.045;
+  const paper=new Uint8Array(m),q=[];let np=0;
+  for(let k=0;k<m;k++)if(hi[k]>=0.4*P&&!(hi[k]<0.78*P&&tinted(k))){paper[k]=1;q.push(k);np++;}
+  while(q.length){
+    const k=q.pop(),x=k%gw,y=(k-x)/gw;
+    for(let s=0;s<4;s++){
+      const X=x+(s===0)-(s===1),Y=y+(s===2)-(s===3);if(X<0||Y<0||X>=gw||Y>=gh)continue;
+      const j=Y*gw+X;if(!paper[j]&&hi[j]>=0.25*P&&hi[j]>=0.72*hi[k]&&!tinted(j)){paper[j]=1;q.push(j);np++;}
+    }
+  }
+  if(np<m*0.05){paper.fill(1);np=m;}                      /* nothing looks like paper: leave the whole picture in */
+  /* the paper level as a smooth field: cells outside the paper borrow from their paper neighbours, then a light blur */
+  const around=(a,x,y,f)=>{for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<gw&&Y<gh)f(a[Y*gw+X],Y*gw+X);}};
+  let bg=new Float32Array(m);for(let k=0;k<m;k++)bg[k]=paper[k]?hi[k]:0;
+  for(let pass=0;pass<3;pass++){
+    const nx=bg.slice();
+    for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){const k=y*gw+x;if(pass<2&&bg[k])continue;let s=0,t=0;around(bg,x,y,v=>{if(v){s+=v;t++;}});if(t)nx[k]=s/t;}
+    bg=nx;
+  }
+  for(let k=0;k<m;k++)if(!bg[k])bg[k]=P;
+  /* every pixel as a share of the paper level around it (200 = as bright as the paper) */
+  const r=new Uint8Array(n),X0=new Int32Array(w),X1=new Int32Array(w),TX=new Float32Array(w),CX=new Int32Array(w);
+  for(let x=0;x<w;x++){const f=x/c-0.5,a=Math.max(0,Math.floor(f));X0[x]=a;X1[x]=Math.min(gw-1,a+1);TX[x]=f<0?0:f-a;CX[x]=(x/c)|0;}
+  for(let y=0;y<h;y++){
+    const f=y/c-0.5,a=Math.max(0,Math.floor(f)),b=Math.min(gh-1,a+1),ty=f<0?0:f-a,ra=a*gw,rb=b*gw;
+    for(let x=0,p=y*w;x<w;x++,p++){
+      const tx=TX[x],top=bg[ra+X0[x]]*(1-tx)+bg[ra+X1[x]]*tx,bot=bg[rb+X0[x]]*(1-tx)+bg[rb+X1[x]]*tx;
+      const v=g[p]*200/(top*(1-ty)+bot*ty);r[p]=v>255?255:v;
+    }
+  }
+  /* along the edge of the paper, the dark that continues from outside (the table under the edge) is not print */
+  const cell=(x,y)=>((y/c)|0)*gw+CX[x],edge=new Uint8Array(m),st=[];
+  for(let y=0;y<gh;y++)for(let x=0;x<gw;x++){const k=y*gw+x;if(paper[k])around(paper,x,y,v=>{if(!v)edge[k]=1;});}
+  const DARK=120,near=(x,y,f)=>{if(x>0)f(x-1,y);if(x<w-1)f(x+1,y);if(y>0)f(x,y-1);if(y<h-1)f(x,y+1);};
+  for(let gy=0;gy<gh;gy++)for(let gx=0;gx<gw;gx++){
+    if(!edge[gy*gw+gx])continue;const y1=Math.min(h,gy*c+c),x1=Math.min(w,gx*c+c);
+    for(let y=gy*c;y<y1;y++)for(let x=gx*c;x<x1;x++){
+      const p=y*w+x;if(r[p]>=DARK)continue;let out=false;near(x,y,(X,Y)=>{if(!paper[cell(X,Y)])out=true;});
+      if(out){r[p]=255;st.push(p);}
+    }
+  }
+  let rim=[];
+  while(st.length){const p=st.pop(),x=p%w,y=(p-x)/w;rim.push(p);near(x,y,(X,Y)=>{const o=Y*w+X;if(r[o]<DARK&&edge[cell(X,Y)]){r[o]=255;st.push(o);}});}
+  for(let step=0;step<3&&rim.length;step++){                 /* the soft rim that blur leaves beside what was just removed */
+    const nx=[];for(const p of rim){const x=p%w,y=(p-x)/w;near(x,y,(X,Y)=>{const o=Y*w+X;if(r[o]<172){r[o]=255;nx.push(o);}});}
+    rim=nx;
+  }
+  /* tone range from the print itself: the darkest half per cent of the paper is the heart of the strokes.
+     Black sits just above it and white well below the paper, so faint print is drawn dark and paper grain is not drawn at all. */
+  const hh=new Uint32Array(256);let nd=0;
+  for(let y=0;y<h;y++){const row=((y/c)|0)*gw;for(let x=0,p=y*w;x<w;x++,p++)if(paper[row+CX[x]]){hh[r[p]]++;nd++;}}
+  let ink=80;
+  {let acc=0;const cut=Math.max(1,nd*0.005);for(let v=0;v<144;v++){acc+=hh[v];if(acc>=cut){ink=v;break;}}}
+  const wp=Math.min(172,Math.max(144,ink+0.6*(200-ink))),bp=Math.min(ink+10,wp-30),k255=255/(wp-bp);
+  for(let y=0;y<h;y++){
+    const row=((y/c)|0)*gw;
+    for(let x=0,p=y*w,i=p*4;x<w;x++,p++,i+=4){
+      let v=255;if(paper[row+CX[x]]){v=(r[p]-bp)*k255;v=v<0?0:v>255?255:v;}
+      d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;
+    }
+  }
+  return np/m;
+}
+/* How far the lines of print lean, in degrees (clockwise positive), measured on the cleaned page:
+   the angle at which the print falls into the sharpest rows. 0 when there is too little print or no clear answer. */
+function skewAngle(d,w,h){
+  const step=Math.max(1,Math.round(Math.max(w,h)/500)),xs=[],ys=[];
+  for(let y=0;y<h;y+=step)for(let x=0;x<w;x+=step)if(d[(y*w+x)*4]<128){xs.push(x/step);ys.push(y/step);}
+  if(xs.length<200)return 0;
+  const off=Math.ceil(w/step)+1,size=Math.ceil(h/step)+2*off+2;
+  const score=deg=>{
+    const t=deg*Math.PI/180,c=Math.cos(t),s=Math.sin(t),hist=new Float32Array(size);
+    for(let i=0;i<xs.length;i++)hist[Math.round(ys[i]*c-xs[i]*s)+off]++;
+    let v=0;for(let i=1;i<size;i++){const q=hist[i]-hist[i-1];v+=q*q;}
+    return v;
+  };
+  const flat=score(0);let best=0,top=flat;
+  for(let a=-15;a<=15;a++){if(!a)continue;const v=score(a);if(v>top){top=v;best=a;}}
+  for(let a=best-0.75,e=best+0.75;a<=e;a+=0.25){const v=score(a);if(v>top){top=v;best=a;}}
+  for(let a=best-0.125,e=best+0.126;a<=e;a+=0.125){const v=score(a);if(v>top){top=v;best=a;}}
+  return top>=flat*1.2?best:0;
+}
+/* Rows that hold print, from the count of dark pixels in every row: [[first, last+1], ...]. Hairlines and specks are left out. */
+function textBands(rows,width){
+  const min=Math.max(2,width*0.004),out=[];let st=-1;
+  for(let i=0;i<=rows.length;i++){
+    const on=i<rows.length&&rows[i]>=min;
+    if(on&&st<0)st=i;else if(!on&&st>=0){if(i-st>=6)out.push([st,i]);st=-1;}
+  }
+  return out;
+}
+/* the usual height of one line of print: most lines are ordinary ones, a few are double height or several lines run together */
+function usualLine(bands){
+  const hs=bands.map(b=>b[1]-b[0]).sort((a,b)=>a-b),q=hs[Math.floor(hs.length*0.25)],mid=hs.filter(v=>v>=q*0.7&&v<=q*1.5);
+  return mid[mid.length>>1];
+}
+/* Where the print is on a cleaned page and how big it is: the lean of its lines (degrees), the usual height of a line,
+   and the box around all print measured along the lines (q across, r down, after turning the page by the lean). */
+function pageMetrics(d,w,h){
+  const lean=skewAngle(d,w,h),t=lean*Math.PI/180,c=Math.cos(t),s=Math.sin(t);
+  const offR=Math.ceil(w*Math.abs(s))+2,offQ=Math.ceil(h*Math.abs(s))+2;
+  const rows=new Uint32Array(h+2*offR+4);
+  for(let y=0;y<h;y++)for(let x=0,i=y*w*4;x<w;x++,i+=4)if(d[i]<128)rows[Math.round(y*c-x*s)+offR]++;
+  const bands=textBands(rows,w);
+  if(bands.length<3)return {lean,line:0};
+  const line=usualLine(bands),inBand=new Uint8Array(rows.length);
+  for(const [a,b] of bands)if(b-a>=line*0.6)inBand.fill(1,a,b);
+  const cols=new Uint32Array(w+2*offQ+4);let n=0;
+  for(let y=0;y<h;y++)for(let x=0,i=y*w*4;x<w;x++,i+=4)if(d[i]<128&&inBand[Math.round(y*c-x*s)+offR]){cols[Math.round(x*c+y*s)+offQ]++;n++;}
+  let q0=0,q1=cols.length-1,acc=0;
+  for(;q0<cols.length;q0++){acc+=cols[q0];if(acc>n*0.003)break;}
+  acc=0;for(;q1>0;q1--){acc+=cols[q1];if(acc>n*0.003)break;}
+  const big=bands.filter(b=>b[1]-b[0]>=line*0.6);
+  return {lean,line,box:[q0-offQ,big[0][0]-offR,q1-offQ,big[big.length-1][1]-offR]};
+}
+/* Totals are often printed double height. The recogniser reads a block of equal lines, and splits a tall line in two;
+   squeeze such lines back to the ordinary height. Works on an upright grey page; returns null when nothing is tall. */
+function evenLines(d,w,h){
+  const rows=new Uint32Array(h);
+  for(let y=0;y<h;y++){let n=0;for(let x=0,i=y*w*4;x<w;x++,i+=4)if(d[i]<128)n++;rows[y]=n;}
+  const bands=textBands(rows,w);
+  if(bands.length<3)return null;
+  const line=usualLine(bands),half=new Uint8Array(h);let cut=0;
+  for(const [a,b] of bands){
+    const H=b-a;if(H<line*1.6||H>line*2.6)continue;
+    /* two ordinary lines printed close together look tall as well, but have a thin waist; a double-height line has print right through */
+    const part=Array.from(rows.subarray(a,b)).sort((x,y)=>x-y),typical=part[part.length>>1];
+    let waist=Infinity;for(let y=Math.round(a+H*0.35);y<a+H*0.65;y++)waist=Math.min(waist,rows[y]);
+    if(waist<typical*0.45)continue;
+    for(let y=a;y+1<b;y+=2){half[y]=1;cut++;}
+  }
+  if(!cut)return null;
+  const out=new Uint8ClampedArray(w*(h-cut)*4);let o=0;
+  for(let y=0;y<h;y++){
+    const i=y*w*4;
+    if(half[y]){for(let x=0;x<w*4;x++)out[o+x]=(d[i+x]+d[i+w*4+x])>>1;y++;}
+    else out.set(d.subarray(i,i+w*4),o);
+    o+=w*4;
+  }
+  return {data:out,height:h-cut};
+}
+/* how thick the strokes of the print are, in pixels: twice the dark area over the length of its outline */
+function strokeWidth(d,w,h){
+  let area=0,rim=0;
+  for(let y=1;y<h-1;y++)for(let x=1,i=(y*w+1)*4;x<w-1;x++,i+=4){
+    if(d[i]>=128)continue;area++;
+    if(d[i-4]>=128||d[i+4]>=128||d[i-w*4]>=128||d[i+w*4]>=128)rim++;
+  }
+  return rim?2*area/rim:0;
+}
+/* heavier strokes for thin print: every pixel takes the darkest of its neighbours (1 = up, down, left, right; 2 = all eight) */
+function thicken(d,w,h,how){
+  if(!how)return;
+  const g=new Uint8Array(w*h);for(let p=0,i=0;p<g.length;p++,i+=4)g[p]=d[i];
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const p=y*w+x;let v=g[p];
+    const L=x>0,R=x<w-1,U=y>0,D=y<h-1;
+    if(L&&g[p-1]<v)v=g[p-1];if(R&&g[p+1]<v)v=g[p+1];if(U&&g[p-w]<v)v=g[p-w];if(D&&g[p+w]<v)v=g[p+w];
+    if(how>1){if(L&&U&&g[p-w-1]<v)v=g[p-w-1];if(R&&U&&g[p-w+1]<v)v=g[p-w+1];if(L&&D&&g[p+w-1]<v)v=g[p+w-1];if(R&&D&&g[p+w+1]<v)v=g[p+w+1];}
+    const i=p*4;d[i]=d[i+1]=d[i+2]=v;
+  }
+}
+function extractJSON(text){
+  const s=String(text||'');
+  try{return JSON.parse(s);}catch(e){}
+  const i=s.indexOf('{'),j=s.lastIndexOf('}');
+  if(i>=0&&j>i){try{return JSON.parse(s.slice(i,j+1));}catch(e){}}
+  return null;
+}
+
+/* Text that gets copied into a chat room. */
+function summaryText(S,R,detail){
+  const payer=S.people.find(p=>p.id===R.payerId)||null,L=[];
+  L.push('🧾 '+(S.title||'정산'));
+  L.push('결제 금액 '+won(R.target)+(payer?' · 계산한 사람 '+payer.name:''));
+  L.push('');
+  for(const r of R.rows){
+    if(payer&&r.p.id===payer.id)L.push(r.p.name+' (계산함) 본인 몫 '+won(r.final));
+    else if(payer)L.push(r.p.name+' → '+payer.name+' '+won(r.final));
+    else L.push(r.p.name+' '+won(r.final));
+    if(detail){
+      for(const l of r.lines)L.push('  · '+l.name+fracText(l)+' '+won(l.amt));
+      if(r.disc>0.5)L.push('  · 할인 -'+won(r.disc));
+      if(r.extra>0.5)L.push('  · 추가 금액 +'+won(r.extra));
+    }
+  }
+  if(S.account){L.push('');L.push('받을 계좌: '+S.account);}
+  const notes=[];
+  if(R.unassigned.length)notes.push('※ 고르지 않은 메뉴 '+R.unassigned.length+'개는 전원이 똑같이 나눴어요.');
+  if(R.tail)notes.push('※ '+R.u+'원 단위로 맞추고 남은 끝전 '+won(R.tail.amt)+'은 '+S.people.find(p=>p.id===R.tail.id).name+' 님 몫에 넣었어요.');
+  if(R.mismatch)notes.push('※ 영수증 결제 금액('+won(S.receiptTotal)+')과 '+won(Math.abs(R.mismatch))+' 차이가 있어요.');
+  if(notes.length){L.push('');notes.forEach(x=>L.push(x));}
+  return L.join('\n');
+}
+
+function encodeState(S){
+  const o={title:S.title,people:S.people,items:S.items,adj:S.adj,receiptTotal:S.receiptTotal,payer:S.payer,account:S.account,unit:S.unit};
+  const bytes=new TextEncoder().encode(JSON.stringify(o));
+  let bin='';for(const b of bytes)bin+=String.fromCharCode(b);
+  return 'RS2.'+btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function decodeState(code){
+  try{
+    const m=/RS2\.([A-Za-z0-9_-]+)/.exec(String(code).replace(/\s+/g,''));
+    if(!m)return null;
+    let b=m[1].replace(/-/g,'+').replace(/_/g,'/');
+    while(b.length%4)b+='=';
+    const bin=atob(b),bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));
+    return sanitizeState(JSON.parse(new TextDecoder().decode(bytes)));
+  }catch(e){return null;}
+}
+function sampleState(){
+  return sanitizeState({title:'예시 · 고깃집 회식',sample:true,
+    people:[{id:1,name:'민수'},{id:2,name:'지영'},{id:3,name:'철수'},{id:4,name:'하늘'}],
+    items:[
+      {id:11,name:'삼겹살',qty:4,price:56000,eaters:{1:1,2:1,3:1,4:1}},
+      {id:12,name:'된장찌개',qty:1,price:7000,eaters:{2:1}},
+      {id:13,name:'물냉면',qty:2,price:18000,eaters:{1:1,3:1}},
+      {id:14,name:'소주',qty:3,price:15000,eaters:{1:2,3:1}},
+      {id:15,name:'콜라',qty:1,price:2000,eaters:{4:1}}],
+    adj:[{kind:'disc',name:'통신사 할인',val:10,unit:'pct',mode:'prop'}],
+    receiptTotal:88200,payer:1,account:'예시은행 123-456-789012 민수',unit:1});
+}
+/*@core-end*/
+
+/* ---------- app state ---------- */
+const LS_KEY='rsplit2',LS_HIST='rsplit2.hist',LS_PRIV='rsplit2.privacy',LS_CODE='rsplit2.code',LS_OLD='rsplit';
+let S=blankState();
+const HIST_MAX=100;
+const ui={step:1,resume:false,view:'menu',cur:null,portion:new Set(),open:new Set(),withMenu:false,saveBad:false,dock:false,photoUrl:null,hist:[],aiCtl:null,aiTimer:null,aiOff:false,privOk:false,reader:null,code:'',aiLabel:'',ocrLog:null};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const color=p=>PALETTE[p.c%PALETTE.length];
+const person=id=>S.people.find(p=>p.id===id)||null;
+const item=id=>S.items.find(i=>i.id===id)||null;
+
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}}
+/* Every change is stored at once, and the state before it is kept so it can be taken back with 「되돌리기」.
+   hid is the id of the history entry this settlement was saved under; typing in one field counts as one change. */
+let hid='',last=null,typing='';const undoStack=[];
+function save(field){
+  const s=JSON.stringify(S);
+  if(last&&s!==last.s){
+    if(!field||field!==typing){undoStack.push({s:last.s,hid:last.hid,step:ui.step});if(undoStack.length>40)undoStack.shift();}
+    typing=field||'';
+    if(toastIsUndo)hideToast();
+  }
+  last={s,hid};
+  $('undoBtn').disabled=!undoStack.length;
+  if(!lsSet(LS_KEY,s)&&!ui.saveBad){ui.saveBad=true;notice('이 브라우저에서는 저장이 안 돼요. 창을 닫으면 내용이 사라져요.',true);$('notice').dataset.keep='1';}
+}
+function undo(){
+  flushLater();
+  const u=undoStack.pop();if(!u)return;
+  stopReading();
+  S=JSON.parse(u.s);hid=u.hid;last={s:u.s,hid};typing='';ui.resume=false;
+  renderAll();if(u.step!==ui.step)goStep(u.step);
+  toast('되돌렸어요.');
+}
+function stopReading(){if(ui.aiCtl)ui.aiCtl.abort();}
+function load(){
+  try{const st=sanitizeState(JSON.parse(lsGet(LS_KEY)||'null'));if(st){S=st;return;}}catch(e){}
+  try{const st=sanitizeState(JSON.parse(lsGet(LS_OLD)||'null'));if(st&&(st.people.length||st.items.length)){S=st;return;}}catch(e){}
+}
+
+/* ---------- small UI helpers ---------- */
+let toastTimer=null,toastIsUndo=false;
+function hideToast(){toastIsUndo=false;$('toast').hidden=true;clearTimeout(toastTimer);}
+function toast(msg,back){
+  $('toastMsg').textContent=msg;
+  const b=$('toastBtn');
+  toastIsUndo=back===undo;
+  b.hidden=!back;b.onclick=back?()=>{hideToast();back();}:null;
+  $('toast').hidden=false;
+  clearTimeout(toastTimer);toastTimer=setTimeout(hideToast,back?8000:3500);
+}
+function notice(msg,warn,check){
+  $('noticeMsg').textContent=msg;const n=$('notice');
+  delete n.dataset.keep;n.className='notice'+(warn?' warn':'');n.hidden=!msg;
+  $('noticeBtn').hidden=!check||ui.step===1;
+}
+/* Every change that throws data away goes through here, so it can be taken back. */
+function mutate(label,fn){
+  flushLater();
+  fn();renderAll();
+  toast(label,undo);
+}
+async function ask(o){
+  /* one dialog at a time: a receipt that finishes reading waits until the open dialog is closed */
+  while($('dlg').open)await new Promise(r=>$('dlg').addEventListener('close',()=>setTimeout(r,0),{once:true}));
+  return askNow(o);
+}
+function askNow({title,html,buttons}){
+  return new Promise(resolve=>{
+    const d=$('dlg');
+    $('dlgTitle').textContent=title;$('dlgBody').innerHTML=html;
+    const row=$('dlgBtns');row.textContent='';row.className='dlg-btns'+(buttons.length===2?' two':'');
+    let done=false;
+    const finish=v=>{if(done)return;done=true;d.removeEventListener('close',onClose);if(d.open)d.close();resolve(v);};
+    const onClose=()=>finish(null);
+    d.addEventListener('close',onClose);
+    buttons.forEach(b=>{
+      if(b.pick){
+        /* a label holding its own file input: the tap itself opens the picker, with no script in between,
+           and the input is inside the dialog (everything outside a modal dialog is inert) */
+        const el=document.createElement('label'),sp=document.createElement('span'),inp=document.createElement('input');
+        el.className='btn'+(b.primary?' btn-primary':'')+' filebtn';el.setAttribute('role','button');el.tabIndex=0;
+        sp.textContent=b.label;inp.type='file';inp.accept='image/*';inp.className='vh';inp.tabIndex=-1;inp.setAttribute('aria-hidden','true');
+        if(b.pick==='camera')inp.setAttribute('capture','environment');
+        el.append(sp,inp);
+        el.addEventListener('click',e=>{if(e.target!==inp&&b.sync)b.sync();});
+        inp.addEventListener('change',()=>{const f=inp.files&&inp.files[0];finish(b.id);if(f&&b.onFile)b.onFile(f);});
+        row.appendChild(el);
+        return;
+      }
+      const el=document.createElement('button');
+      el.type='button';el.className='btn'+(b.primary?' btn-primary':'');el.textContent=b.label;
+      el.addEventListener('click',()=>{if(b.sync)b.sync();finish(b.id);});
+      row.appendChild(el);
+    });
+    if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');
+  });
+}
+function keepFocus(fn){
+  const a=document.activeElement,fk=a&&a.dataset?a.dataset.fk:null;
+  fn();
+  if(fk){const n=document.querySelector('[data-fk="'+fk+'"]');if(n)n.focus({preventScroll:true});}
+}
+/* ---------- steps ---------- */
+const STEPS=['영수증','사람','고르기','보내기'];
+const blankItem=it=>!it.name&&!it.price;
+function goStep(n,fromHistory){
+  flushLater();
+  if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();
+  if(n!==1)setDock(false);
+  if(!$('notice').dataset.keep)notice('');
+  ui.resume=false;
+  const same=ui.step===n;ui.step=n;
+  if(n===3&&ui.view==='person'&&!person(ui.cur)){const p=S.people.find(x=>!S.done[x.id])||S.people[0];ui.cur=p?p.id:null;}
+  renderAll();
+  if(!same&&!fromHistory){try{history.pushState({step:n},'');}catch(e){}}
+  window.scrollTo(0,0);$('side').scrollTop=0;
+  const h=document.querySelector('.step[data-step="'+n+'"] .card:not([hidden]) h2');if(h)h.focus({preventScroll:true});
+}
+window.addEventListener('popstate',e=>{
+  if($('dlg').open){$('dlg').close();try{history.pushState({step:ui.step},'');}catch(x){}return;}
+  const n=e.state&&e.state.step;if(n)goStep(n,true);
+});
+/* where to carry on: the first step that still needs something */
+function firstOpenStep(){
+  if(!S.items.some(i=>i.price>0))return 1;
+  if(!S.people.length)return 2;
+  const R=compute(S);return R&&R.unassigned.length?3:4;
+}
+function renderStep(R){
+  document.body.dataset.step=ui.step;
+  document.body.classList.toggle('has-items',S.items.length>0);
+  document.querySelectorAll('.step').forEach(el=>{el.hidden=el.dataset.step!==String(ui.step);});
+  $('cardCheck').hidden=$('cardAdj').hidden=!S.items.length;
+  $('h-receipt').textContent=S.items.length?'영수증 다시 찍기 · 더 넣기':'영수증을 찍어 주세요';
+  $('btnType').hidden=S.items.length>0;
+  $('resumeBanner').hidden=!ui.resume;
+  $('steps').innerHTML=STEPS.map((t,i)=>{
+    const n=i+1,on=ui.step===n;
+    const warn=!!R&&(n===1&&!!R.mismatch);
+    const done=n===1?S.items.some(x=>x.price>0):n===2?S.people.length>0:n===3?!!R&&S.people.length>0&&!R.unassigned.length:false;
+    return `<button type="button" class="${on?'on ':''}${warn?'warn':done?'done':''}" data-act="step" data-v="${n}" data-fk="st-${n}"${on?' aria-current="step"':''}${warn?` aria-label="${t}, 금액 확인 필요"`:''}>${n} ${t}</button>`;
+  }).join('');
+  $('steps').hidden=ui.step==='hist';$('histBtn').hidden=ui.step==='hist';
+}
+
+function goTo(el){
+  const calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});
+}
+async function copyText(text,okMsg){
+  try{await navigator.clipboard.writeText(text);toast(okMsg);}
+  catch(e){
+    const closed=ask({title:'직접 복사해 주세요',html:'<p>아래 내용을 길게 눌러 전체 선택한 뒤 복사하세요.</p><textarea id="dlgCopy" readonly aria-label="복사할 내용"></textarea>',buttons:[{id:'ok',label:'닫기',primary:true}]});
+    const t=$('dlgCopy');if(t){t.value=text;t.focus();t.select();}
+    await closed;
+  }
+}
+/* A render caused by leaving a text field waits until the tap that caused the blur has landed,
+   so the button under the finger is never swapped out mid-tap. Keys: 'item:<id>', 'derived'. */
+const pending=new Set();let ptrDown=false,laterT=null;
+function flushLater(){
+  clearTimeout(laterT);laterT=null;
+  const keys=[...pending];pending.clear();
+  for(const k of keys){if(k.startsWith('item:')){const it=item(+k.slice(5));if(it)refreshItem(it);}}
+  if(keys.includes('derived'))renderDerived();
+}
+function later(key){pending.add(key);clearTimeout(laterT);laterT=setTimeout(flushLater,ptrDown?700:0);}
+document.addEventListener('pointerdown',()=>{ptrDown=true;},true);
+for(const t of ['pointerup','pointercancel']){
+  document.addEventListener(t,()=>{ptrDown=false;if(pending.size){clearTimeout(laterT);laterT=setTimeout(flushLater,0);}},true);
+}
+
+/* ---------- render ---------- */
+function renderAll(){
+  $('sampleBanner').hidden=!S.sample;
+  $('title').value=S.title;
+  $('receiptTotal').value=S.receiptTotal?num(S.receiptTotal):'';
+  $('account').value=S.account;
+  if(ui.cur&&!person(ui.cur))ui.cur=null;
+  renderPeople();renderEdit();renderItems();renderAdj();renderPay();renderDerived();
+}
+/* people from earlier settlements, most recent first */
+function recentPeople(){
+  const out=[];
+  for(const h of ui.hist)for(const p of (h.state&&Array.isArray(h.state.people)?h.state.people:[])){
+    const n=p&&typeof p.name==='string'?p.name.trim().slice(0,LIMITS.pname):'';
+    if(n&&!/^사람 \d+$/.test(n)&&!out.includes(n)&&!S.people.some(x=>x.name===n))out.push(n);
+    if(out.length>=8)return out;
+  }
+  return out;
+}
+function renderPeople(){
+  $('peopleList').innerHTML=S.people.map(p=>
+    `<span class="pchip" style="--c:${color(p)}"><span class="dot" aria-hidden="true"></span><button type="button" class="pname" data-act="rename" data-id="${p.id}" aria-label="${esc(p.name)} 이름 바꾸기">${esc(p.name)}</button><button type="button" class="px" data-act="del-person" data-id="${p.id}" aria-label="${esc(p.name)} 빼기">×</button></span>`).join('');
+  const rec=recentPeople();let h='';
+  if(rec.length)h+='<div class="quick"><span>지난번에 함께한 사람</span><div class="eaters">'+rec.map(n=>`<button type="button" class="eater" data-act="add-recent" data-v="${esc(n)}">+ ${esc(n)}</button>`).join('')+'</div></div>';
+  if(!S.people.length)h+=`<div class="quick"${rec.length?' style="margin-top:14px"':''}><span>이름 없이 인원만 넣기</span><div class="eaters">`+[2,3,4,5,6].map(n=>`<button type="button" class="eater" data-act="add-count" data-v="${n}">${n}명</button>`).join('')+'</div></div>';
+  else h+='<p class="hint"'+(rec.length?' style="margin-top:10px"':'')+'>이름을 누르면 바꿀 수 있어요.</p>';
+  $('quickPeople').innerHTML=h;
+}
+/* step 1: what was read, one line per menu */
+function editRow(it){
+  return `<div class="erow${it.chk?' chk':''}" id="edit-${it.id}">
+    <input type="text" id="it-${it.id}-name" value="${esc(it.name)}" placeholder="메뉴" maxlength="40" autocomplete="off" enterkeyhint="next" data-ch="item-name" data-id="${it.id}" aria-label="메뉴 이름">
+    <input type="text" class="num q" id="it-${it.id}-qty" inputmode="numeric" value="${it.qty}" autocomplete="off" data-ch="item-qty" data-id="${it.id}" aria-label="${esc(it.name||'메뉴')} 수량">
+    <input type="text" class="num p" id="it-${it.id}-price" inputmode="numeric" value="${it.price?num(it.price):''}" placeholder="0" autocomplete="off" enterkeyhint="next" data-ch="item-price" data-id="${it.id}" aria-label="${esc(it.name||'메뉴')} 금액">
+    <button type="button" class="icon-btn" data-act="del-item" data-id="${it.id}" aria-label="${esc(it.name||'메뉴')} 삭제">×</button>${it.chk?`
+    <div class="item-check" id="it-${it.id}-chk"><span class="warn-txt">이름이 맞나요?</span><button type="button" class="linkish" data-act="name-ok" data-id="${it.id}">맞아요</button></div>`:''}
+  </div>`;
+}
+function renderEdit(){
+  $('editList').innerHTML=S.items.length?'<div class="erow erow-h" aria-hidden="true"><span>메뉴</span><span>수량</span><span>금액(합계)</span></div>'+S.items.map(editRow).join(''):'';
+}
+function isPortion(it){return ui.portion.has(it.id)||Object.keys(it.eaters).some(k=>it.eaters[k]!==1);}
+function eaterChips(it){
+  if(!S.people.length)return '';
+  const portion=isPortion(it);
+  let h=S.people.map(p=>{
+    const w=it.eaters[p.id]||0,c=color(p);
+    if(w>0&&portion)return `<span class="stepper" style="--c:${c}"><button type="button" data-act="w-dec" data-id="${it.id}" data-pid="${p.id}" data-fk="wd-${it.id}-${p.id}" aria-label="${esc(p.name)} 줄이기">−</button><span class="nm"><span class="dot" aria-hidden="true"></span>${esc(p.name)}<b>${w}</b></span><button type="button" data-act="w-inc" data-id="${it.id}" data-pid="${p.id}" data-fk="wi-${it.id}-${p.id}" aria-label="${esc(p.name)} 늘리기">+</button></span>`;
+    return `<button type="button" class="eater${w>0?' on':''}" style="--c:${c}" data-act="toggle-eater" data-id="${it.id}" data-pid="${p.id}" data-fk="e-${it.id}-${p.id}" aria-pressed="${w>0}"><span class="dot" aria-hidden="true"></span>${esc(p.name)}</button>`;
+  }).join('');
+  const all=S.people.every(p=>it.eaters[p.id]>0);
+  h+=`<button type="button" class="eater all" data-act="all-eaters" data-id="${it.id}" data-fk="all-${it.id}">${all?'모두 해제':'다같이'}</button>`;
+  return h;
+}
+function itemMeta(it){
+  if(!S.people.length)return '<span>사람을 먼저 넣어 주세요.</span>';
+  if(!it.price)return '<span class="warn-txt">금액이 없어 계산에서 빠져요.</span>';
+  const sel=S.people.filter(p=>it.eaters[p.id]>0);
+  if(!sel.length)return '<span>먹은 사람을 눌러 주세요.</span>';
+  const W=sel.reduce((s,p)=>s+it.eaters[p.id],0),portion=isPortion(it);
+  let h='';
+  if(portion){
+    h+='<span>'+sel.map(p=>esc(p.name)+' '+won(it.price*it.eaters[p.id]/W)).join(' · ')+'</span>';
+    if(it.qty>1&&W!==it.qty)h+=`<span class="warn-txt">수량은 ${it.qty}개인데 ${W}개를 골랐어요</span>`;
+  }else if(sel.length===1)h+=`<span>${esc(sel[0].name)} 혼자 ${won(it.price)}</span>`;
+  else h+=`<span>${sel.length}명 · 한 사람 ${won(it.price/sel.length)}</span>`;
+  if(sel.length>=2||portion)h+=`<button type="button" class="linkish" data-act="toggle-portion" data-id="${it.id}" data-fk="pt-${it.id}">${portion?'똑같이 나누기':'먹은 양이 달라요'}</button>`;
+  return h;
+}
+function itemCard(it){
+  const un=it.price>0&&S.people.length>0&&!S.people.some(p=>it.eaters[p.id]>0);
+  return `<div class="item${un?' is-un':''}" id="item-${it.id}">
+    <div class="item-t"><span>${esc(it.name||'이름 없는 메뉴')}${it.qty>1?` <small>×${it.qty}</small>`:''}</span><span class="num">${won(it.price)}</span></div>
+    <div class="eaters" role="group" aria-label="${esc(it.name||'메뉴')} 먹은 사람" id="it-${it.id}-eaters">${eaterChips(it)}</div>
+    <div class="item-meta" id="it-${it.id}-meta">${itemMeta(it)}</div>
+  </div>`;
+}
+function pickRow(it,cur){
+  const w=it.eaters[cur.id]||0,on=w>0;
+  const sel=S.people.filter(p=>it.eaters[p.id]>0),W=sel.reduce((s,p)=>s+it.eaters[p.id],0);
+  let sub;
+  if(on)sub=sel.length>1?`나 포함 ${sel.length}명 · 내 몫 ${won(it.price*w/W)}`:'나 혼자';
+  else sub=sel.length?sel.map(p=>esc(p.name)).join(', ')+' 선택함':'아직 아무도 안 골랐어요';
+  const step=on&&(it.qty>1||W>sel.length);
+  return `<li class="pick${on?' on':''}" style="--c:${color(cur)}">
+    <button type="button" class="pick-main" data-act="pick-toggle" data-id="${it.id}" data-fk="pk-${it.id}" aria-pressed="${on}">
+      <span class="box" aria-hidden="true">${on?'✓':''}</span>
+      <span class="pick-text"><span class="pick-name">${esc(it.name||'이름 없는 메뉴')}${it.qty>1?` <small>×${it.qty}</small>`:''}</span><span class="pick-sub">${sub}</span></span>
+      <span class="num pick-price">${won(it.price)}</span>
+    </button>
+    ${step?`<div class="pick-step"><span>내가 먹은 양</span><span class="stepper" style="--c:${color(cur)}"><button type="button" data-act="pick-dec" data-id="${it.id}" data-fk="pd-${it.id}" aria-label="줄이기">−</button><span class="nm"><b>${w}</b></span><button type="button" data-act="pick-inc" data-id="${it.id}" data-fk="pi-${it.id}" aria-label="늘리기">+</button></span></div>`:''}
+  </li>`;
+}
+function personView(){
+  if(!S.people.length)return '';
+  const cur=person(ui.cur);
+  let h='<p class="hint">폰을 건네며 자기가 먹은 메뉴를 눌러요.</p><div class="eaters" role="group" aria-label="지금 고르는 사람">'+
+    S.people.map(p=>`<button type="button" class="eater${cur&&cur.id===p.id?' on':''}" style="--c:${color(p)}" data-act="pick-person" data-id="${p.id}" data-fk="pp-${p.id}" aria-pressed="${!!(cur&&cur.id===p.id)}"><span class="dot" aria-hidden="true"></span>${esc(p.name)}${S.done[p.id]?' ✓':''}</button>`).join('')+'</div>';
+  if(!cur)return h;
+  h+='<ul class="picklist">'+S.items.filter(it=>!blankItem(it)).map(it=>pickRow(it,cur)).join('')+'</ul>';
+  const next=S.people.find(p=>p.id!==cur.id&&!S.done[p.id]);
+  h+=`<button type="button" class="btn btn-weak btn-lg" data-act="done-person" data-fk="done">${esc(cur.name)} 완료${next?' · 다음은 '+esc(next.name):''}</button>`;
+  return h;
+}
+function renderItems(){
+  for(const v of ['menu','person']){
+    const b=$(v==='menu'?'viewMenu':'viewPerson');
+    b.classList.toggle('on',ui.view===v);b.setAttribute('aria-pressed',String(ui.view===v));
+  }
+  for(const k of [...pending])if(k.startsWith('item:'))pending.delete(k);
+  const box=$('itemList'),list=S.items.filter(it=>!blankItem(it)),ready=list.length>0&&S.people.length>0;
+  $('viewSeg').hidden=!ready;
+  if(!ready){
+    box.innerHTML=!list.length
+      ?(ui.aiCtl?'<p class="empty">영수증을 읽고 있어요. 끝나면 메뉴가 여기에 나와요.</p>':'<p class="empty">아직 메뉴가 없어요.</p><button type="button" class="btn btn-weak" data-act="step" data-v="1">영수증 넣기</button>')
+      :'<p class="empty">아직 사람이 없어요.</p><button type="button" class="btn btn-weak" data-act="step" data-v="2">사람 넣기</button>';
+    return;
+  }
+  box.innerHTML=ui.view==='person'?personView():list.map(itemCard).join('');
+}
+function refreshItem(it){
+  pending.delete('item:'+it.id);
+  const el=$('item-'+it.id);if(!el){if(ui.view==='menu')renderItems();return;}
+  const t=el.querySelector('.item-t');if(t){const d=document.createElement('div');d.innerHTML=itemCard(it);t.replaceWith(d.querySelector('.item-t'));}
+  $('it-'+it.id+'-eaters').innerHTML=eaterChips(it);
+  $('it-'+it.id+'-meta').innerHTML=itemMeta(it);
+  el.classList.toggle('is-un',it.price>0&&S.people.length>0&&!S.people.some(p=>it.eaters[p.id]>0));
+}
+function adjCard(a){
+  const isDisc=a.kind==='disc';
+  const modes=isDisc?[['prop','먹은 금액 비율대로 나누기'],['equal','모두 똑같이 나누기'],['item','한 메뉴에만 적용']]:[['equal','모두 똑같이 나누기'],['prop','먹은 금액 비율대로 나누기']];
+  return `<div class="adj" id="adj-${a.id}">
+    <div class="adj-head"><span class="tag ${a.kind}">${isDisc?'할인':'추가'}</span>
+      <input type="text" id="adj-${a.id}-name" value="${esc(a.name)}" maxlength="30" autocomplete="off" placeholder="${isDisc?'예: 통신사 할인, 쿠폰':'예: 배달비, 봉사료'}" data-ch="adj-name" data-id="${a.id}" aria-label="${isDisc?'할인':'추가 금액'} 이름">
+      <button type="button" class="icon-btn" data-act="del-adj" data-id="${a.id}" aria-label="${isDisc?'할인':'추가 금액'} 삭제">×</button></div>
+    <div class="adj-body">
+      <input type="text" class="num val" id="adj-${a.id}-val" inputmode="decimal" value="${a.val?(a.unit==='pct'?a.val:num(a.val)):''}" placeholder="0" autocomplete="off" data-ch="adj-val" data-id="${a.id}" aria-label="${a.unit==='pct'?'비율':'금액'}">
+      <div class="seg" role="group" aria-label="단위">
+        <button type="button" class="${a.unit==='won'?'on':''}" data-act="adj-unit" data-id="${a.id}" data-v="won" data-fk="au-${a.id}-won" aria-pressed="${a.unit==='won'}">원</button>
+        <button type="button" class="${a.unit==='pct'?'on':''}" data-act="adj-unit" data-id="${a.id}" data-v="pct" data-fk="au-${a.id}-pct" aria-pressed="${a.unit==='pct'}">%</button>
+      </div>
+      <select id="adj-${a.id}-mode" data-ch="adj-mode" data-id="${a.id}" data-fk="am-${a.id}" aria-label="나누는 방식">${modes.map(m=>`<option value="${m[0]}"${a.mode===m[0]?' selected':''}>${m[1]}</option>`).join('')}</select>
+      ${a.mode==='item'?`<select id="adj-${a.id}-item" data-ch="adj-item" data-id="${a.id}" data-fk="ai-${a.id}" aria-label="할인받는 메뉴">${itemOptions(a)}</select>`:''}
+    </div>
+    <p class="adj-note" id="adj-${a.id}-note"></p>
+  </div>`;
+}
+function renderAdj(){$('adjList').innerHTML=S.adj.map(adjCard).join('');}
+function itemOptions(a){
+  return '<option value="">메뉴를 고르세요</option>'+S.items.map(it=>`<option value="${it.id}"${a.itemId===it.id?' selected':''}>${esc(it.name||'이름 없는 메뉴')} (${won(it.price)})</option>`).join('');
+}
+/* menu names or prices changed: refresh the option lists in place, without replacing any field */
+function refreshAdjOptions(){
+  for(const a of S.adj){const sel=$('adj-'+a.id+'-item');if(sel)sel.innerHTML=itemOptions(a);}
+}
+function renderPay(){
+  $('payerList').innerHTML=S.people.length?S.people.map(p=>`<button type="button" class="eater${S.payer===p.id?' on':''}" style="--c:${color(p)}" data-act="set-payer" data-id="${p.id}" data-fk="py-${p.id}" aria-pressed="${S.payer===p.id}"><span class="dot" aria-hidden="true"></span>${esc(p.name)}</button>`).join(''):'<p class="empty">사람을 먼저 넣어 주세요.</p>';
+  $('unitSeg').querySelectorAll('button').forEach(b=>{const on=Number(b.dataset.v)===S.unit;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+  $('msgSeg').querySelectorAll('button').forEach(b=>{const on=(b.dataset.v==='detail')===ui.withMenu;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+  /* the account this payer used last time, offered but never filled in unasked */
+  const payer=person(S.payer),btn=$('lastAccount');let acc='';
+  if(payer&&!S.account)for(const h of ui.hist){
+    const s=h.state,q=s&&Array.isArray(s.people)&&s.people.find(p=>p&&p.id===s.payer);
+    if(q&&q.name===payer.name&&typeof s.account==='string'&&s.account.trim()){acc=s.account.trim().slice(0,80);break;}
+  }
+  btn.hidden=!acc;btn.dataset.v=acc;btn.textContent='지난 계좌 쓰기 · '+acc;
+}
+function renderDerived(){
+  pending.delete('derived');
+  const R=compute(S);
+  /* per-adjustment notes */
+  for(const a of S.adj){
+    const el=$('adj-'+a.id+'-note');if(!el)continue;
+    const sign=a.kind==='disc'?'−':'+';
+    if(a.kind==='disc'&&a.mode==='item'&&!item(a.itemId)){el.innerHTML='<span class="warn-txt">할인받는 메뉴를 골라야 계산에 들어가요.</span>';continue;}
+    if(!a.val){el.textContent='금액이나 비율을 넣어 주세요.';continue;}
+    el.textContent=R?`${sign}${won(R.adjAmt[a.id]||0)} 반영`:'';
+  }
+  /* step 3 note */
+  const un=$('unNote');
+  un.hidden=!(R&&R.unassigned.length);
+  if(!un.hidden)un.innerHTML=`<span>안 고른 메뉴 <b>${R.unassigned.length}개</b></span><button type="button" class="btn btn-sm" data-act="confirm-shared">남은 건 다같이</button>`;
+  /* leftover won */
+  const tailP=R&&R.tail?person(R.tail.id):null;
+  $('unitHint').textContent=!R?'':R.payerId?'남는 끝전은 계산한 사람 몫에 넣어요.':tailP?`끝전 ${won(R.tail.amt)}은 ${tailP.name} 님 몫에 넣었어요. 계산한 사람을 고르면 그 사람 몫이 돼요.`:'';
+  /* ledger */
+  const led=$('ledger'),chk=$('totalCheck');
+  /* the receipt can be checked before anyone is added, so step 1 computes with a stand-in person */
+  const C=R||compute(Object.assign({},S,{people:[{id:-1,name:'',c:0}],payer:null}));
+  if(!C){led.innerHTML='';led.hidden=true;chk.textContent='';}
+  else{
+    led.hidden=false;
+    led.innerHTML=`<dt>메뉴 합계</dt><dd>${won(C.sumOrig)}</dd>`+
+      (C.discTotal>0.5?`<dt>할인</dt><dd>−${won(C.discTotal)}</dd>`:'')+
+      (C.extraTotal>0.5?`<dt>추가 금액</dt><dd>+${won(C.extraTotal)}</dd>`:'')+
+      `<dt class="tot">나눌 금액</dt><dd class="tot">${won(C.target)}</dd>`;
+    if(S.receiptTotal==null)chk.innerHTML=`합계 <b class="num">${won(C.target)}</b> · 영수증과 같은지 봐 주세요.`;
+    else if(!C.mismatch)chk.innerHTML=`<span class="pill ok">영수증과 일치</span> <b class="num">${won(C.target)}</b>`;
+    else chk.innerHTML=`<span class="pill bad">${won(Math.abs(C.mismatch))} 차이</span> 영수증보다 ${C.mismatch>0?'적어요. 빠진 메뉴나 틀린 금액을':'많아요. 빠진 할인이나 두 번 들어간 메뉴를'} 찾아 주세요.`;
+  }
+  renderStep(C);renderResult(R);renderBar(R);save();
+}
+function renderResult(R){
+  const box=$('result'),al=$('alerts');
+  $('copyBtn').disabled=!R;
+  if(!R){al.innerHTML='';box.innerHTML='<p class="empty">메뉴와 사람을 넣으면 낼 돈이 바로 나와요.</p>';return;}
+  let a='';
+  if(R.unassigned.length){
+    a+=`<div class="alert"><div><b>안 고른 메뉴 ${R.unassigned.length}개</b>: ${R.unassigned.slice(0,6).map(i=>esc(i.name||'이름 없는 메뉴')).join(', ')}${R.unassigned.length>6?' 외':''}. 지금은 다같이 나눴어요.</div>
+      <div class="alert-acts"><button type="button" class="btn btn-sm" data-act="goto-un">고르러 가기</button><button type="button" class="btn btn-sm" data-act="confirm-shared">다같이 나누기</button></div></div>`;
+  }
+  if(R.mismatch)a+=`<div class="alert"><div><b>영수증과 ${won(Math.abs(R.mismatch))} 달라요.</b> 영수증 ${won(S.receiptTotal)}, 계산 ${won(R.target)}</div>
+      <div class="alert-acts"><button type="button" class="btn btn-sm" data-act="goto-receipt">영수증 확인</button></div></div>`;
+  if(R.over)a+='<div class="alert"><div><b>할인이 메뉴 합계보다 커요.</b> 0원까지만 뺐어요.</div></div>';
+  if(R.noPick.length)a+=`<div class="alert info"><div><b>${R.noPick.map(p=>esc(p.name)).join(', ')}</b> 님은 고른 메뉴가 없어요. 맞나요?</div></div>`;
+  al.innerHTML=a;
+  const payer=person(R.payerId);
+  const verdict=R.unassigned.length||R.mismatch?'<span class="pill bad" id="verdict">확인 필요</span>':S.receiptTotal!=null?'<span class="pill ok" id="verdict">영수증과 일치</span>':'';
+  const rows=R.rows.map(r=>{
+    const isPayer=!!payer&&r.p.id===payer.id,open=ui.open.has(r.p.id);
+    const label=payer?(isPayer?'본인 몫':esc(payer.name)+'에게 보낼 돈'):'낼 돈';
+    let lines='';
+    if(open){
+      lines=r.lines.map(l=>`<div class="res-line"><span>${esc(l.name)}${fracText(l)}${l.un?' · 고른 사람 없음':''}</span><span>${num(l.amt)}</span></div>`).join('');
+      if(!r.lines.length)lines+='<div class="res-line"><span>고른 메뉴 없음</span><span>0</span></div>';
+      if(r.disc>0.5)lines+=`<div class="res-line minus"><span>할인</span><span>−${num(r.disc)}</span></div>`;
+      if(r.extra>0.5)lines+=`<div class="res-line"><span>추가 금액</span><span>+${num(r.extra)}</span></div>`;
+    }
+    return `<li class="res-row" style="--c:${color(r.p)}">
+      <button type="button" class="res-head res-tog" data-act="toggle-row" data-id="${r.p.id}" data-fk="rr-${r.p.id}" aria-expanded="${open}"><span class="avatar" aria-hidden="true">${esc(Array.from(r.p.name)[0]||'?')}</span>
+        <span class="res-who"><span class="res-name">${esc(r.p.name)}${isPayer?'<span class="badge">계산함</span>':''}</span><span class="res-label">${label}</span></span>
+        <span class="res-amt num">${won(r.final)}</span><span class="chev" aria-hidden="true">${open?'▴':'▾'}</span></button>
+      ${lines?`<div class="res-lines">${lines}</div>`:''}
+    </li>`;
+  }).join('');
+  let foot='';
+  if(payer){
+    const own=R.rows.find(r=>r.p.id===payer.id);
+    foot=`<div class="res-foot">${esc(payer.name)} 님이 받을 돈 <b class="num">${won(R.target-(own?own.final:0))}</b></div>`;
+  }
+  box.innerHTML=`<div class="res"><div class="res-top"><div class="res-sum"><span class="res-cap">결제 금액 · ${S.people.length}명</span><strong class="res-total num">${won(R.target)}</strong></div>${verdict}</div><ul class="res-list">${rows}</ul>${foot}</div>`;
+}
+/* the bottom bar: what everyone owes so far, and the one next thing to do */
+const canShare=()=>TOUCH&&typeof navigator.share==='function';
+function renderBar(R){
+  const st=ui.step,hasItems=S.items.some(i=>i.price>0),next=$('nextBtn');
+  $('bar').hidden=st===1&&!S.items.length;
+  $('live').hidden=!R||(st!==2&&st!==3);
+  if(R)$('live').innerHTML=R.rows.map(r=>`<span>${esc(r.p.name)} <b>${won(r.final)}</b></span>`).join('');
+  $('prevBtn').hidden=st===1;$('prevBtn').textContent=st==='hist'?'돌아가기':'이전';
+  next.hidden=st==='hist';
+  next.disabled=st===4&&!R;
+  next.textContent=st===1?'다음 · 사람 넣기':st===2?(hasItems||ui.aiCtl?'다음 · 메뉴 고르기':'다음 · 영수증 넣기'):st===3?'다음 · 결과 보기':canShare()?'단톡방에 보내기':'정산 내역 복사하기';
+  $('copyBtn').hidden=!canShare();
+}
+function fmtDate(at){const d=new Date(Number(at));return isNaN(d)?'':d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate();}
+function renderHistory(){
+  const box=$('histList');
+  if(!ui.hist.length){box.innerHTML='<p class="empty">아직 기록이 없어요. 정산을 보내면 자동으로 쌓여요.</p>';return;}
+  box.innerHTML='<ul class="hist">'+ui.hist.map(h=>`<li><div class="hist-main"><strong>${esc(String(h.title||'정산').slice(0,60))}</strong><span class="hist-sub">${esc(fmtDate(h.at))} · ${Number(h.n)||0}명 · <span class="num">${won(Number(h.total)||0)}</span></span></div><div class="hist-acts"><button type="button" class="btn btn-sm" data-act="hist-load" data-id="${esc(String(h.id))}">열기</button><button type="button" class="icon-btn" data-act="hist-del" data-id="${esc(String(h.id))}" aria-label="${esc(String(h.title||'정산').slice(0,60))} 기록 삭제">×</button></div></li>`).join('')+'</ul>';
+}
+
+/* ---------- people & items ---------- */
+function nextColor(){for(let i=0;i<PALETTE.length;i++)if(!S.people.some(p=>p.c===i))return i;return S.people.length%PALETTE.length;}
+function addPeople(raw){
+  const names=String(raw).split(/[,，、\n]+/).map(s=>s.trim().slice(0,LIMITS.pname)).filter(Boolean);
+  if(!names.length)return;
+  const renamed=[];let full=false;
+  for(let name of names){
+    if(S.people.length>=LIMITS.people){full=true;break;}
+    if(S.people.some(p=>p.name===name)){
+      let k=2;while(S.people.some(p=>p.name===name+' '+k))k++;
+      renamed.push(name+' '+k);name=name+' '+k;
+    }
+    S.people.push({id:S.uid++,name,c:nextColor()});
+  }
+  renderAll();
+  if(full)toast(LIMITS.people+'명까지 넣을 수 있어요.');
+  else if(renamed.length)toast('같은 이름이 있어 '+renamed.join(', ')+'(으)로 넣었어요.');
+}
+function setW(it,pid,w){if(w>0)it.eaters[pid]=Math.min(w,99);else delete it.eaters[pid];}
+function afterPick(it){keepFocus(()=>{if(ui.view==='person')renderItems();else refreshItem(it);});renderDerived();}
+function newItem(){
+  if(S.items.length>=LIMITS.items){toast('메뉴는 '+LIMITS.items+'개까지 넣을 수 있어요.');return;}
+  const it={id:S.uid++,name:'',qty:1,price:0,eaters:{}};
+  S.items.push(it);ui.view='menu';
+  if(ui.step!==1)goStep(1);else renderAll();
+  const el=$('it-'+it.id+'-name');if(el){el.focus();}
+}
+
+/* ---------- receipt in: photo, paste ---------- */
+const PROMPT=`당신은 한국 식당·카페 영수증을 읽는 인식기입니다. 첨부한 영수증 사진에서 주문 내역을 읽어 JSON 객체 하나만 출력하세요. 설명은 쓰지 마세요.
+
+형식:
+{"store":"가게 이름(없으면 빈 문자열)","date":"YYYY-MM-DD(없으면 빈 문자열)","items":[{"name":"메뉴명","qty":수량(정수),"price":그 줄의 합계 금액(원, 정수)}],"discount":할인 금액 합계(양의 정수, 없으면 0),"total":실제로 결제한 최종 금액(원, 정수, 안 보이면 null)}
+
+규칙:
+- price는 단가가 아니라 그 줄의 합계(단가×수량)입니다. 단가만 보이면 수량을 곱하세요.
+- 합계, 소계, 부가세, 과세·면세 금액, 카드 승인 내역, 거스름돈, 포인트 줄은 items에 넣지 마세요.
+- 할인·쿠폰·D/C 줄은 items에 넣지 말고 discount에 절댓값으로 더하세요.
+- 배달비, 봉사료, 포장비처럼 실제로 내는 추가 금액은 items에 넣으세요.
+- 금액이 0원인 서비스 메뉴는 빼세요.
+- 글자가 흐려 금액을 확신할 수 없는 줄은 추측하지 말고 빼세요.
+- 카드번호, 승인번호, 전화번호, 사업자번호는 출력하지 마세요.
+예: {"store":"한솥식당","date":"2026-01-15","items":[{"name":"김치찌개","qty":2,"price":18000}],"discount":0,"total":18000}`;
+const AI_ERR={
+  not_granted:'AI 사용을 허용하지 않아 사진을 읽지 못했어요. 글자를 붙여넣거나 직접 입력해 주세요.',
+  sampling_disabled:'이 계정에서는 사진 읽기를 쓸 수 없어요. 글자를 붙여넣거나 직접 입력해 주세요.',
+  images_unavailable:'이 화면에서는 사진을 AI로 보낼 수 없어요. 글자를 붙여넣거나 직접 입력해 주세요.',
+  image_rejected:'이 사진 파일은 읽을 수 없어요. JPG나 PNG로 다시 찍어 올려 주세요.',
+  rate_limited:'요청이 몰려 잠시 쉬어야 해요. 조금 뒤에 다시 시도해 주세요.',
+  session_expired:'로그인이 만료됐어요. Claude에 다시 로그인한 뒤 시도해 주세요.',
+  refused:'이 사진은 AI가 처리하지 못했어요. 영수증만 나오게 다시 찍어 주세요.',
+  empty_completion:'AI가 답을 내지 못했어요. 더 선명한 사진으로 다시 시도해 주세요.',
+  invalid_json:'읽은 결과를 해석하지 못했어요. 한 번 더 시도해 주세요.',
+  /* our own server (/api/receipt) */
+  bad_code:'접근 코드가 맞지 않아요. 사진을 다시 고르면 코드를 새로 물어볼게요.',
+  too_many_attempts:'코드를 여러 번 틀려 잠시 막혔어요. 조금 뒤에 다시 시도해 주세요.',
+  daily_limit:'오늘 쓸 수 있는 사진 읽기 횟수를 모두 썼어요. 글자를 붙여넣거나 직접 입력해 주세요.',
+  too_large:'사진 파일이 너무 커요. 영수증만 나오게 다시 찍어 주세요.',
+  unsupported_type:'이 사진 파일은 읽을 수 없어요. JPG나 PNG로 다시 찍어 올려 주세요.',
+  busy:'지금은 요청이 몰려 있어요. 조금 뒤에 다시 시도해 주세요.',
+  quota:'운영자가 정해 둔 사용 한도에 도달했어요. 글자를 붙여넣거나 직접 입력해 주세요.',
+  not_configured:'서버에서 사진 읽기를 쓸 수 없는 상태예요. 글자를 붙여넣거나 직접 입력해 주세요.',
+  timeout:'사진을 읽는 데 너무 오래 걸려 멈췄어요. 다시 시도해 주세요.',
+  truncated:'읽은 결과가 중간에 잘렸어요. 영수증을 나눠 찍어 다시 시도해 주세요.',
+  upstream_rejected:'AI가 이 사진을 받지 않았어요. 다른 사진으로 다시 시도해 주세요.',
+  network:'서버에 연결하지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.',
+  /* reading on the device */
+  ocr_load:'글자 인식 프로그램을 내려받지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.',
+  ocr_failed:'사진의 글자를 읽지 못했어요. 밝은 곳에서 반듯하게 다시 찍어 주세요.'
+};
+const AI_GONE=['not_granted','sampling_disabled','not_declared','capability_disabled','images_unavailable','not_configured'];
+
+/* Who reads the photo depends on where this page is opened.
+   - Inside Claude: the viewer's own Claude reads it (claude.use('sample')).
+   - On your own server: the page posts the photo to /api/receipt and the server asks the Claude API with its key,
+     so the person using the page needs no account. */
+const API_BASE=(()=>{const m=document.querySelector('meta[name="receipt-api"]');return m&&m.content?m.content.trim().replace(/\/+$/,''):'';})();
+const OCR_SRC='https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js';
+/* phones and pads; a touch-screen Windows laptop has no camera sheet behind a file input */
+const TOUCH=!!(window.matchMedia&&window.matchMedia('(pointer:coarse)').matches)||((navigator.maxTouchPoints||0)>0&&!/Windows/.test(navigator.userAgent));
+function canOcr(){return typeof Worker==='function'&&typeof WebAssembly==='object'&&typeof createImageBitmap==='function';}
+/* Order of preference: the viewer's own Claude (inside Claude), then our server (it holds an API key),
+   then the device itself. The last needs no account, no server and no key, and the photo never leaves the device. */
+const readerP=(async()=>{
+  if(window.claude&&typeof window.claude.use==='function'){
+    const sample=await Promise.resolve().then(()=>window.claude.use('sample')).catch(()=>null);
+    return sample?{kind:'claude',sample}:null;      /* a Claude page may not download the recogniser, so there is no fallback here */
+  }
+  if(API_BASE||/^https?:$/.test(location.protocol)){
+    try{
+      const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),8000);
+      const r=await fetch(API_BASE+'/api/health',{cache:'no-store',signal:ctl.signal});
+      clearTimeout(t);
+      if(r.ok){
+        const h=await r.json();
+        if(h&&h.photo===true)return {kind:'server',needsCode:h.needsCode===true,mock:h.mock===true,maxBytes:toInt(h.maxBytes,20971520)||4194304};
+        if(h&&h.ok===true)return null;               /* our server without a key: its security policy blocks the download too */
+      }
+    }catch(e){}
+  }
+  return canOcr()?{kind:'ocr'}:null;
+})();
+function aiUnavailable(){
+  ui.aiOff=true;
+  $('btnCam').hidden=true;
+  const b=$('btnPhoto');setOff(b,true);b.firstElementChild.textContent='사진 읽기 불가';
+  b.classList.remove('btn-weak');b.classList.add('btn-primary');b.style.flexBasis='100%';
+  $('aiHint').textContent='이 화면에서는 사진을 읽을 수 없어요. 글자를 붙여넣거나 직접 입력해 주세요.';
+}
+/* On a phone or a pad the camera comes first; picking from the album is the second choice. */
+if(TOUCH){
+  $('btnCam').hidden=false;
+  const b=$('btnPhoto');b.firstElementChild.textContent='사진 고르기';b.classList.remove('btn-primary');b.classList.add('btn-weak');b.style.flexBasis='';
+}
+readerP.then(rd=>{
+  if(!rd){aiUnavailable();return;}
+  ui.reader=rd.kind;
+  if(rd.kind==='server')$('aiHint').textContent=rd.mock
+    ?'지금은 모의 모드예요. 어떤 사진을 올려도 예시 영수증 결과가 나와요.'
+    :'사진은 이 사이트의 서버를 거쳐 AI(Claude API)로 전송돼요. 카드번호는 가리고 찍어 주세요.';
+  if(rd.kind==='ocr')$('aiHint').textContent='밝은 곳에서 화면에 꽉 차게 찍어 주세요. 사진은 이 기기 밖으로 나가지 않아요.';
+});
+
+function setPhoto(file){
+  if(ui.photoUrl)URL.revokeObjectURL(ui.photoUrl);
+  ui.photoUrl=file?URL.createObjectURL(file):null;
+  $('photoStrip').hidden=!ui.photoUrl;
+  if(ui.photoUrl){$('thumb').src=ui.photoUrl;$('dockImg').src=ui.photoUrl;}
+  else{$('thumb').removeAttribute('src');$('dockImg').removeAttribute('src');setDock(false);}
+}
+const wide=window.matchMedia('(min-width:960px)');
+function placeDock(){(wide.matches?$('dockSideMount'):$('dockBottomMount')).appendChild($('dock'));}
+if(wide.addEventListener)wide.addEventListener('change',placeDock);else if(wide.addListener)wide.addListener(placeDock);
+function setDock(on){
+  ui.dock=on&&!!ui.photoUrl;
+  $('dock').hidden=!ui.dock;$('layout').classList.toggle('has-dock',ui.dock);
+  $('dockBtn').textContent=ui.dock?'원본 닫기':'원본과 비교';
+  if(ui.dock){placeDock();if(wide.matches)$('side').scrollTop=0;}
+}
+/* Inside Claude the platform resizes the photo itself; we only convert a type or size it will not take. */
+async function prepImage(file,lim){
+  const okType=!lim.mediaTypes||lim.mediaTypes.includes(file.type);
+  const okSize=!lim.maxInputBytes||file.size<=lim.maxInputBytes;
+  if(okType&&okSize)return file;
+  return await shrinkImage(file,2400,0.9,lim.maxInputBytes||20971520);
+}
+/* Redraws the photo no larger than maxEdge on its long side and saves it as JPEG.
+   That keeps the upload small and drops the location and device data a camera stores in the file. */
+async function shrinkImage(file,maxEdge,quality,maxBytes){
+  let bmp;
+  try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'});}
+  catch(e){try{bmp=await createImageBitmap(file);}catch(e2){throw {code:'image_rejected'};}}
+  let edge=maxEdge,q=quality;
+  for(let i=0;i<4;i++){
+    const sc=Math.min(1,edge/Math.max(bmp.width,bmp.height));
+    const cv=document.createElement('canvas');
+    cv.width=Math.max(1,Math.round(bmp.width*sc));cv.height=Math.max(1,Math.round(bmp.height*sc));
+    const g=cv.getContext('2d');
+    g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(bmp,0,0,cv.width,cv.height);
+    const blob=await new Promise(res=>cv.toBlob(res,'image/jpeg',q));
+    if(!blob)throw {code:'image_rejected'};
+    if(blob.size<=maxBytes)return blob;
+    edge=Math.round(edge*0.75);q=Math.max(0.6,q-0.1);
+  }
+  throw {code:'too_large'};
+}
+function aiBusy(on,label){
+  $('aiStatus').hidden=!on;setOff($('btnPhoto'),on||ui.aiOff);setOff($('btnCam'),on||ui.aiOff);
+  clearInterval(ui.aiTimer);
+  if(on){
+    const t0=Date.now();ui.aiLabel=label||'영수증을 읽는 중';
+    const show=()=>{const s=Math.round((Date.now()-t0)/1000);$('aiMsg').textContent=ui.aiLabel+(s?' · '+s+'초':'');};
+    show();ui.aiTimer=setInterval(show,1000);
+  }
+}
+/* ---------- reading on the device itself (no account, no server) ---------- */
+function loadScript(src){
+  return new Promise((res,rej)=>{
+    const s=document.createElement('script');
+    s.src=src;s.async=true;s.onload=()=>res();s.onerror=()=>{s.remove();rej({code:'ocr_load'});};
+    document.head.appendChild(s);
+  });
+}
+/* Two recognisers: the Korean+English model for the main reading, the Korean model alone for a second opinion. */
+const ocrPool={mix:{langs:['kor','eng'],p:null},kor:{langs:['kor'],p:null}};
+let ocrIdle=null,ocrLib=null;
+function ocrWorker(kind){
+  clearTimeout(ocrIdle);
+  const slot=ocrPool[kind];
+  if(!slot.p){
+    const p=slot.p=(async()=>{
+      if(!window.Tesseract){
+        if(!ocrLib){ocrLib=loadScript(OCR_SRC);ocrLib.catch(()=>{ocrLib=null;});}
+        await ocrLib;
+      }
+      const T=window.Tesseract;
+      if(!T||typeof T.createWorker!=='function')throw {code:'ocr_load'};
+      /* a failed download of the language data may be reported only through errorHandler, so listen there as well */
+      let fail;const failed=new Promise((_,rej)=>{fail=rej;});failed.catch(()=>{});
+      const opts={logger:m=>{if(kind==='mix'&&ui.ocrLog)ui.ocrLog(m);},errorHandler:()=>fail({code:'ocr_load'})};
+      if(location.protocol==='file:')opts.cacheMethod='none';       /* a page opened as a file may have no storage to cache into */
+      let w;
+      try{w=await Promise.race([T.createWorker(slot.langs,1,opts),failed]);}catch(e){throw {code:'ocr_load'};}
+      /* read the receipt as one block, row by row, and keep the gap between a menu name and its price */
+      try{await w.setParameters({tessedit_pageseg_mode:(T.PSM&&T.PSM.SINGLE_BLOCK)||'6',preserve_interword_spaces:'1'});}catch(e){}
+      return w;
+    })();
+    p.catch(()=>{if(slot.p===p)slot.p=null;});
+  }
+  return slot.p;
+}
+function killOcr(){
+  clearTimeout(ocrIdle);
+  for(const k of Object.keys(ocrPool)){const p=ocrPool[k].p;ocrPool[k].p=null;if(p)p.then(w=>w.terminate()).catch(()=>{});}
+}
+/* The photo made ready for the recogniser: only the print, upright, lines at the height it reads best,
+   light evened out, double-height lines squeezed to ordinary height, thin strokes made heavier. */
+async function prepForOcr(file,size,lines){
+  let bmp;
+  try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'});}
+  catch(e){try{bmp=await createImageBitmap(file);}catch(e2){throw {code:'image_rejected'};}}
+  const tune=window.__prep||{};                                        /* test hook */
+  const sheet=(w,h,paint)=>{
+    const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+    const g=cv.getContext('2d',{willReadFrequently:true});
+    g.fillStyle='#fff';g.fillRect(0,0,w,h);g.imageSmoothingQuality='high';paint(g);
+    return {cv,g};
+  };
+  const long=Math.max(bmp.width,bmp.height);
+  /* 1. a small copy, to find the print: how it leans, how tall its lines are, where it lies */
+  const sA=Math.min(1,1200/long),wA=Math.max(1,Math.round(bmp.width*sA)),hA=Math.max(1,Math.round(bmp.height*sA));
+  const small=sheet(wA,hA,g=>g.drawImage(bmp,0,0,wA,hA)).g.getImageData(0,0,wA,hA);
+  flattenLight(small.data,wA,hA);
+  const m=pageMetrics(small.data,wA,hA);
+  /* 2. the working copy */
+  let page,w,h;
+  if(m.line&&tune.crop!==false){
+    const pad=m.line*1.5,q0=m.box[0]-pad,r0=m.box[1]-pad,q1=m.box[2]+pad,r1=m.box[3]+pad;
+    /* small-copy pixel -> working pixel: lines TARGET high, at most twice the photo's own pixels, at most about six megapixels */
+    const K=Math.min((tune.target||size||40)/m.line,2/sA,Math.sqrt(6e6/((q1-q0)*(r1-r0)))),t=m.lean*Math.PI/180;
+    w=Math.max(1,Math.round((q1-q0)*K));h=Math.max(1,Math.round((r1-r0)*K));
+    page=sheet(w,h,g=>{g.translate(-q0*K,-r0*K);g.rotate(-t);g.scale(K*sA,K*sA);g.drawImage(bmp,0,0);});
+  }else{
+    const sc=long>2000?2000/long:(long<1200?Math.min(2,1600/long):1);
+    w=Math.max(1,Math.round(bmp.width*sc));h=Math.max(1,Math.round(bmp.height*sc));
+    page=sheet(w,h,g=>g.drawImage(bmp,0,0,w,h));
+  }
+  if(bmp.close)bmp.close();
+  let img=page.g.getImageData(0,0,w,h);
+  flattenLight(img.data,w,h);
+  /* 3. double-height lines back to ordinary height */
+  const even=tune.even===false?null:evenLines(img.data,w,h);
+  if(even){h=even.height;page.cv.height=h;img=new ImageData(even.data,w,h);}
+  /* 4. thin print gets heavier strokes */
+  const sw=strokeWidth(img.data,w,h),lim=tune.thick||[3.2,4.6];
+  thicken(img.data,w,h,sw&&sw<lim[0]?2:sw&&sw<lim[1]?1:0);
+  if(tune.log)console.log('prep',JSON.stringify({lean:m.lean,line:m.line,w,h,even:!!even,sw:+sw.toFixed(2)}));
+  page.g.putImageData(img,0,0);
+  const png=cv=>new Promise((res,rej)=>cv.toBlob(bl=>bl?res(bl):rej({code:'image_rejected'}),'image/png'));
+  const whole=await png(page.cv);
+  if(!lines)return whole;
+  /* every line of print as a picture of its own, for reading line by line */
+  const rows=new Uint32Array(h);
+  for(let y=0;y<h;y++){let n=0;for(let x=0,i=y*w*4;x<w;x++,i+=4)if(img.data[i]<128)n++;rows[y]=n;}
+  const bands=textBands(rows,w),strips=[];
+  if(bands.length>=3){
+    const line=usualLine(bands),pad=Math.round(line*0.4);
+    for(const [a,b] of bands){
+      if(b-a<line*0.5)continue;
+      const y0=Math.max(0,a-pad),y1=Math.min(h,b+pad);
+      strips.push(await png(sheet(w,y1-y0,g=>g.drawImage(page.cv,0,y0,w,y1-y0,0,0,w,y1-y0)).cv));
+    }
+  }
+  return {whole,strips};
+}
+/* Read the photo on the device. One reading is rarely right in every name, and the mistakes differ from model to model and
+   from one way of reading to another. So a receipt that leaves doubts is read again - with the other model, then line by
+   line - and the readings are compared (readReceipt). A receipt without doubts is read once. */
+async function readWithOcr(file,signal){
+  const stop=new Promise((_,rej)=>signal.addEventListener('abort',()=>rej({code:'cancelled'}),{once:true}));
+  stop.catch(()=>{});
+  ui.ocrLog=m=>{
+    if(!m||typeof m.progress!=='number')return;
+    const pct=Math.round(Math.max(0,Math.min(1,m.progress))*100);
+    ui.aiLabel=(/recogni/i.test(String(m.status||''))?'글자를 읽는 중 ':'글자 인식 준비 중 ')+pct+'%';
+  };
+  const T=()=>window.Tesseract||{},mode=name=>(T().PSM&&T().PSM[name])||(name==='SINGLE_LINE'?'7':'6');
+  const textOf=out=>out&&out.data&&typeof out.data.text==='string'?out.data.text:'';
+  const readings=[];
+  /* the whole page as one block of rows */
+  const read=async(kind,img,pic)=>{
+    const w=await Promise.race([ocrWorker(kind),stop]);
+    let out;
+    try{
+      await Promise.race([w.setParameters({tessedit_pageseg_mode:mode('SINGLE_BLOCK'),preserve_interword_spaces:'1'}),stop]);
+      out=await Promise.race([w.recognize(img),stop]);
+    }catch(e){if(e&&e.code)throw e;throw {code:'ocr_failed'};}
+    readings.push({text:textOf(out),kor:kind==='kor',img:pic});
+  };
+  /* line by line: every line of print is a picture of its own, so no line can be dropped, split or run into its neighbour */
+  const readLines=async(kind,strips,note)=>{
+    const w=await Promise.race([ocrWorker(kind),stop]);
+    let text='';
+    try{
+      await Promise.race([w.setParameters({tessedit_pageseg_mode:mode('SINGLE_LINE'),preserve_interword_spaces:'1'}),stop]);
+      for(let i=0;i<strips.length;i++){
+        ui.aiLabel=note+' ('+(i+1)+'/'+strips.length+')';
+        text+=textOf(await Promise.race([w.recognize(strips[i]),stop])).replace(/\s*\n\s*/g,' ').trim()+'\n';
+      }
+    }catch(e){if(e&&e.code)throw e;throw {code:'ocr_failed'};}
+    readings.push({text,kor:kind==='kor',img:2});
+  };
+  /* a second opinion must never spoil a reading that worked: its failure is ignored, a cancel is not */
+  const more=async job=>{try{await job();return true;}catch(e){if(signal.aborted)throw {code:'cancelled'};return false;}};
+  const doubt=r=>r.open>0||r.total==null||r.items.reduce((t,i)=>t+i.price,0)-r.discount!==r.total;
+  try{
+    ui.aiLabel='사진을 다듬는 중';
+    const prep=await Promise.race([prepForOcr(file,0,true),stop]),img=prep.whole;
+    ui.aiLabel='글자 인식 준비 중';
+    if(!TOUCH&&(navigator.hardwareConcurrency||2)>=4){
+      /* a computer with cores and memory to spare: both models read at the same time (a phone reads one after the other) */
+      const done=await Promise.all([read('mix',img,0).then(()=>null,e=>e),more(()=>read('kor',img,0)).then(()=>null,e=>e)]);
+      if(done[0]||done[1])throw done[0]||done[1];
+    }else{
+      await read('mix',img,0);
+      if(doubt(readReceipt(readings))){ui.ocrLog=null;ui.aiLabel='이름을 한 번 더 확인하는 중';await more(()=>read('kor',img,0));}
+    }
+    let res=readReceipt(readings);
+    if(res.items.length&&doubt(res)){
+      ui.ocrLog=null;
+      if(prep.strips.length){
+        if(await more(()=>readLines('mix',prep.strips,'한 줄씩 다시 확인하는 중'))){
+          res=readReceipt(readings);
+          if(doubt(res)&&await more(()=>readLines('kor',prep.strips,'한 줄씩 한 번 더 확인하는 중')))res=readReceipt(readings);
+        }
+      }else{
+        /* no lines could be told apart: the whole page once more at another size */
+        ui.aiLabel='다른 크기로 다시 확인하는 중';
+        const img2=await Promise.race([prepForOcr(file,32),stop]);
+        if(await more(()=>read('mix',img2,1))){
+          res=readReceipt(readings);
+          if(doubt(res)&&await more(()=>read('kor',img2,1)))res=readReceipt(readings);
+        }
+      }
+    }
+    const main=readings.find(r=>!r.kor)||readings[0];
+    res.ocr={text:cleanOcrText(main.text),readings:readings.length};
+    return res;
+  }catch(e){
+    if(signal.aborted){killOcr();throw {code:'cancelled'};}
+    throw (e&&e.code)?e:{code:'ocr_failed'};
+  }finally{ui.ocrLog=null;clearTimeout(ocrIdle);ocrIdle=setTimeout(killOcr,120000);}   /* free the memory when it is not used for a while */
+}
+async function readWithClaude(sample,file,signal){
+  const lim=await sample.limits().catch(()=>null);
+  if(!lim||!lim.images)throw {code:'images_unavailable'};
+  const img=await prepImage(file,lim.images);
+  const opts={images:[img],signal,cache:false};
+  if(typeof sample.json!=='function')return extractJSON((await sample(PROMPT,opts)).text);
+  try{return await sample.json(PROMPT,opts);}
+  catch(e){if(e&&e.code==='capability_removed')return extractJSON((await sample(PROMPT,opts)).text);throw e;}
+}
+function accessCode(){return ui.code||lsGet(LS_CODE)||'';}
+function setAccessCode(c){ui.code=c;lsSet(LS_CODE,c);}
+async function askCode(){
+  let val='';
+  const closed=ask({title:'접근 코드를 넣어 주세요',
+    html:'<p>이 사이트는 아는 사람만 사진 읽기를 쓰도록 코드를 걸어 두었어요. 정산을 여는 사람에게 받은 코드를 넣어 주세요.</p><input type="text" id="dlgCode" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" aria-label="접근 코드">',
+    buttons:[{id:'ok',label:'확인',primary:true,sync:()=>{val=$('dlgCode').value.trim();}},{id:null,label:'취소'}]});
+  const inp=$('dlgCode');
+  inp.focus();
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('dlgBtns').querySelector('.btn-primary').click();}});
+  return (await closed)==='ok'&&val?val:null;
+}
+async function readWithServer(reader,file,signal){
+  const img=await shrinkImage(file,2000,0.9,reader.maxBytes);
+  const headers={'Content-Type':img.type};
+  const code=accessCode();
+  if(code)headers['X-Access-Code']=encodeURIComponent(code);
+  let r;
+  try{r=await fetch(API_BASE+'/api/receipt',{method:'POST',headers,body:img,signal,cache:'no-store'});}
+  catch(e){throw {code:signal.aborted?'cancelled':'network'};}
+  let j=null;try{j=await r.json();}catch(e){}
+  if(!r.ok)throw {code:(j&&j.error&&typeof j.error.code==='string'&&j.error.code)||'http_'+r.status};
+  return j;
+}
+async function recognize(file){
+  const wait=ms=>new Promise(r=>setTimeout(r,ms,undefined));
+  let reader=await Promise.race([readerP,wait(300)]);
+  if(reader===undefined){
+    aiBusy(true,'사진 읽기를 준비하는 중');
+    reader=await Promise.race([readerP,wait(20000)]);
+    aiBusy(false);
+    if(reader===undefined){notice('사진 읽기를 준비하지 못했어요. 페이지를 새로 고친 뒤 다시 시도하거나 글자를 붙여넣어 주세요.',true);return;}
+  }
+  if(!reader){aiUnavailable();notice(AI_ERR.images_unavailable,true);return;}
+  if(reader.kind==='server'&&reader.needsCode&&!accessCode()){
+    const c=await askCode();
+    if(!c)return;
+    setAccessCode(c);
+  }
+  if(S.sample)mutate('예시를 지웠어요.',()=>{archive();S=blankState();hid='';ui.cur=null;ui.portion.clear();});
+  setPhoto(file);notice('');
+  const ctl=new AbortController();ui.aiCtl=ctl;aiBusy(true);
+  /* reading takes a while: use the time to add people */
+  if(ui.step==='hist')goStep(1);
+  if(ui.step===1&&!S.people.length){goStep(2);toast('읽는 동안 사람을 넣어 주세요.');}
+  else renderAll();
+  let parsed=null;
+  try{
+    if(reader.kind==='ocr')parsed=await readWithOcr(file,ctl.signal);
+    else{
+      const res=reader.kind==='claude'?await readWithClaude(reader.sample,file,ctl.signal):await readWithServer(reader,file,ctl.signal);
+      if(res==null)throw {code:'invalid_json'};
+      parsed=normalizeAI(res);
+    }
+  }catch(e){
+    const code=ctl.signal.aborted?'cancelled':(e&&e.code);
+    if(code==='cancelled')notice('사진 읽기를 취소했어요.');
+    else{
+      if(code==='bad_code')setAccessCode('');
+      notice(AI_ERR[code]||'사진을 읽지 못했어요. 다시 찍거나 글자를 붙여넣어 주세요.',true,true);
+      if(AI_GONE.includes(code))aiUnavailable();
+    }
+  }finally{ui.aiCtl=null;aiBusy(false);renderItems();renderBar(compute(S));}
+  if(!parsed)return;
+  if(parsed.ocr&&!parsed.items.length){
+    /* nothing usable: hand over what was read so it can be fixed by hand instead of being thrown away */
+    if(ui.step!==1)goStep(1);
+    if(parsed.ocr.text){
+      $('pasteArea').value=parsed.ocr.text;$('pasteBox').hidden=false;$('btnPaste').setAttribute('aria-expanded','true');
+      notice('메뉴를 찾지 못했어요. 읽은 글자를 아래 칸에서 고친 뒤 「메뉴 읽기」를 누르거나, 다시 찍어 주세요.',true);
+    }else notice('글자를 찾지 못했어요. 밝은 곳에서 화면에 꽉 차게 다시 찍어 주세요.',true);
+    return;
+  }
+  await offerReceipt(parsed,'사진');
+}
+/* Shared by photo and paste: decide replace/append, apply, then report how the total checks out. */
+async function offerReceipt(parsed,how){
+  if(!parsed.items.length){
+    notice(how==='사진'?'메뉴를 찾지 못했어요. 다시 찍거나 글자를 붙여넣어 주세요.':'메뉴를 찾지 못했어요. 한 줄에 메뉴, 수량, 금액 순서로 적어 주세요.',true,true);
+    return false;
+  }
+  let mode='fresh';
+  if(!S.sample&&S.items.some(i=>!blankItem(i))){
+    mode=await ask({title:'이미 메뉴가 있어요',
+      html:`<p>새로 읽은 메뉴 ${parsed.items.length}개를 어떻게 넣을까요?</p>`,
+      buttons:[{id:'replace',label:'바꾸기 (같은 영수증)'},{id:'append',label:'더하기 (2차 영수증)'},{id:null,label:'취소'}]});
+    if(!mode)return false;
+  }
+  const wasSample=S.sample;
+  mutate(wasSample?'예시를 지우고 새 영수증으로 시작했어요.':'메뉴 '+parsed.items.length+'개를 넣었어요.',()=>{
+    const hadItems=!wasSample&&mode==='append'&&S.items.length>0;
+    if(wasSample){archive();S=blankState();hid='';ui.cur=null;ui.portion.clear();}
+    else if(mode==='replace'){
+      S.items=[];S.adj=S.adj.filter(a=>a.mode!=='item'&&a.src!=='receipt');S.done={};S.receiptTotal=null;
+    }
+    S.items=S.items.filter(i=>!blankItem(i));
+    for(const p of parsed.items){
+      if(S.items.length>=LIMITS.items)break;
+      S.items.push(p.check?{id:S.uid++,name:p.name,qty:p.qty,price:p.price,eaters:{},chk:1}:{id:S.uid++,name:p.name,qty:p.qty,price:p.price,eaters:{}});
+    }
+    if(parsed.discount>0&&S.adj.length<LIMITS.adj)S.adj.push({id:S.uid++,kind:'disc',name:'영수증 할인',val:parsed.discount,unit:'won',mode:'prop',itemId:null,src:'receipt'});
+    if(hadItems)S.receiptTotal=S.receiptTotal!=null&&parsed.total!=null?S.receiptTotal+parsed.total:null;
+    else S.receiptTotal=parsed.total;
+    if(!S.title&&(parsed.store||parsed.date)){
+      const d=parsed.date?(+parsed.date.slice(5,7))+'/'+(+parsed.date.slice(8,10)):'';
+      S.title=[d,parsed.store].filter(Boolean).join(' ').slice(0,60);
+    }
+    ui.view='menu';
+  });
+  const sum=parsed.items.reduce((s,i)=>s+i.price,0)-parsed.discount;
+  if(ui.step===1)window.scrollTo(0,0);                  /* show what was read, not the button that was pressed */
+  const left=parsed.unsure?` 이름 ${parsed.unsure}개는 확실하지 않아요.`:'';
+  if(parsed.total==null)notice(`메뉴 ${parsed.items.length}개를 읽었어요. 결제 금액은 못 찾았어요. 빠진 메뉴가 없는지 봐 주세요.${left}`,true,true);
+  else if(sum===parsed.total)notice(`메뉴 ${parsed.items.length}개, 합계가 영수증과 맞아요.${left}`,false,true);
+  else notice(`메뉴 ${parsed.items.length}개를 읽었는데 영수증과 ${won(Math.abs(sum-parsed.total))} 달라요. 틀린 줄을 고쳐 주세요.${left}`,true,true);
+  return true;
+}
+
+/* ---------- history ---------- */
+function loadHist(){
+  try{const a=JSON.parse(lsGet(LS_HIST)||'[]');ui.hist=Array.isArray(a)?a.filter(h=>h&&typeof h==='object'&&h.state&&h.id!=null).slice(0,HIST_MAX):[];}
+  catch(e){ui.hist=[];}
+}
+function saveHist(){return lsSet(LS_HIST,JSON.stringify(ui.hist));}
+/* Puts the current settlement into the history: once per settlement, updated in place while it is being worked on.
+   Returns 'none' (nothing worth keeping), 'same' (already there), 'ok' or 'fail'. */
+function archive(){
+  if(!S.items.some(i=>i.price>0))return 'none';
+  const plain=st=>JSON.stringify(Object.assign({},sanitizeState(st),{sample:false,done:{}}));
+  const me=plain(S);
+  if(S.sample&&me===plain(sampleState()))return 'none';
+  loadHist();                                           /* another tab may have added to it */
+  const old=ui.hist.find(h=>h.id===hid);
+  if(old?plain(old.state)===me:ui.hist.some(h=>plain(h.state)===me))return 'same';
+  const R=compute(S),d=new Date(),before=ui.hist;
+  const e={id:old?old.id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:S.title||((d.getMonth()+1)+'/'+d.getDate()+' 정산'),at:Date.now(),
+    total:R?R.target:S.items.reduce((s,i)=>s+i.price,0),n:S.people.length,state:JSON.parse(JSON.stringify(S))};
+  ui.hist=[e,...ui.hist.filter(h=>h!==old)].slice(0,HIST_MAX);
+  if(!saveHist()){ui.hist=before;return 'fail';}
+  hid=e.id;if(last)last.hid=hid;
+  renderHistory();
+  return 'ok';
+}
+/* Leaves the current settlement for another one; the current one is kept in the history first. */
+async function leaveCurrent(){
+  flushLater();
+  if(archive()!=='fail')return true;
+  return await ask({title:'지금 정산을 기록에 못 남겨요',html:'<p>저장 공간이 없어요. 계속하면 지금 내용이 화면에서 사라져요.</p>',buttons:[{id:'ok',label:'계속하기',primary:true},{id:null,label:'취소'}]})==='ok';
+}
+function startWith(st){stopReading();setPhoto(null);notice('');S=st;hid='';ui.cur=null;ui.view='menu';ui.portion.clear();ui.open.clear();}
+
+/* The first photo is preceded by a plain statement of where it goes. go() runs inside the confirming tap. */
+const consented=()=>ui.privOk||lsGet(LS_PRIV)==='1';
+/* The first photo is preceded by a plain statement of where it goes. The confirming tap opens the picker itself. */
+function askConsent(which,file){
+  let title='사진을 AI로 보내 읽어요',body;
+  if(ui.reader==='ocr'){
+    title='사진을 이 기기에서 읽어요';
+    body='<p>사진은 어디로도 보내지 않아요.</p><p>처음 한 번만 글자 인식 데이터를 내려받아요. 데이터가 걱정되면 와이파이에서 써 주세요.</p>';
+  }else{
+    body=(ui.reader==='server'
+      ?'<p>고른 사진은 이 사이트의 서버를 거쳐 AI(Claude API)로 전송돼요. 서버는 사진을 저장하지 않고, 읽어 낸 메뉴와 금액만 돌려줘요.</p>'
+      :'<p>고른 사진은 메뉴와 금액을 읽기 위해 AI(Claude)로 전송돼요.</p>')
+      +'<p>카드번호, 승인번호, 전화번호는 가리고 찍어 주세요.</p>';
+  }
+  const yes=()=>{ui.privOk=true;lsSet(LS_PRIV,'1');};
+  /* a dropped file is already in hand; otherwise the confirming tap opens the picker */
+  const go=file?{id:'ok',label:'확인하고 읽기',primary:true,sync:()=>{yes();recognize(file);}}
+               :{id:'ok',label:which==='camera'?'확인하고 촬영하기':'확인하고 사진 고르기',primary:true,pick:which,sync:yes,onFile:f=>recognize(f)};
+  ask({title,html:body,buttons:[go,{id:null,label:'취소'}]});
+}
+/* A tap on a photo button. Once the notice has been seen, nothing is done here: the browser opens the picker of the
+   input inside the label. */
+function pickTap(el,e,which){
+  if(e.target&&e.target.tagName==='INPUT')return;                       /* the browser's own click on the input inside the label */
+  if(ui.aiOff||el.getAttribute('aria-disabled')==='true'){e.preventDefault();return;}
+  if(!consented()){e.preventDefault();askConsent(which);}
+}
+function setOff(el,off){el.classList.toggle('is-off',off);el.setAttribute('aria-disabled',off?'true':'false');const i=el.querySelector('input');if(i)i.disabled=off;}
+document.addEventListener('keydown',e=>{
+  const el=e.target&&e.target.closest?e.target.closest('label.filebtn'):null;
+  if(el&&e.target===el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();el.click();}
+});
+
+/* ---------- actions ---------- */
+const ACT={
+  'undo'(){undo();},
+  'step'(el){goStep(+el.dataset.v);},
+  'goto-hist'(){goStep('hist');},
+  'goto-receipt'(){notice('');goStep(1);},
+  'notice-close'(){notice('');},
+  'prev'(){
+    if(ui.step==='hist')goStep(firstOpenStep());
+    else goStep(ui.step-1);
+  },
+  async 'next'(){
+    flushLater();
+    if(ui.step===1){goStep(2);return;}
+    if(ui.step===2){
+      const el=$('personName'),v=el.value.trim();
+      if(v){el.value='';addPeople(v);}                       /* a name typed but not added yet */
+      if(!S.people.length){toast('한 명 이상 넣어 주세요.');el.focus();return;}
+      goStep(S.items.some(i=>i.price>0)||ui.aiCtl?3:1);return;
+    }
+    if(ui.step===3){
+      const R=compute(S);
+      if(!R){toast(ui.aiCtl?'영수증을 아직 읽고 있어요.':'메뉴와 사람을 먼저 넣어 주세요.');return;}
+      if(R.unassigned.length){
+        const a=await ask({title:`안 고른 메뉴가 ${R.unassigned.length}개 있어요`,html:`<p>${R.unassigned.slice(0,5).map(i=>esc(i.name||'이름 없는 메뉴')).join(', ')}${R.unassigned.length>5?' 외':''}</p>`,buttons:[{id:'all',label:'다같이 나누기',primary:true},{id:'pick',label:'마저 고르기'}]});
+        if(a!=='all'){if(a)ACT['goto-un']();return;}
+        ACT['confirm-shared']();
+      }
+      goStep(4);return;
+    }
+    if(ui.step===4)ACT[canShare()?'share':'copy']();
+  },
+  'share'(){
+    const R=compute(S);if(!R)return;
+    const text=summaryText(S,R,ui.withMenu);archive();
+    navigator.share({text}).catch(e=>{if(!e||e.name!=='AbortError')copyText(text,'복사했어요. 채팅방에 붙여넣으세요.');});
+  },
+  'msg'(el){ui.withMenu=el.dataset.v==='detail';renderPay();},
+  'use-account'(el){S.account=String(el.dataset.v||'').slice(0,80);$('account').value=S.account;renderPay();renderDerived();},
+  'add-recent'(el){addPeople(el.dataset.v);},
+  'add-count'(el){addPeople(Array.from({length:+el.dataset.v},(_,i)=>'사람 '+(i+1)).join(','));},
+  async 'rename'(el){
+    const p=person(+el.dataset.id);if(!p)return;
+    let val='';
+    const closed=askNow({title:'이름 바꾸기',html:'<input type="text" id="dlgName" maxlength="'+LIMITS.pname+'" autocomplete="off" enterkeyhint="done" aria-label="이름">',
+      buttons:[{id:'ok',label:'바꾸기',primary:true,sync:()=>{val=$('dlgName').value.trim();}},{id:null,label:'취소'}]});
+    const inp=$('dlgName');inp.value=p.name;inp.focus();inp.select();
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('dlgBtns').querySelector('.btn-primary').click();}});
+    if(await closed!=='ok'||!val||!person(p.id))return;
+    if(S.people.some(x=>x.id!==p.id&&x.name===val)){toast('같은 이름이 이미 있어요.');return;}
+    person(p.id).name=val;renderAll();
+  },
+  'toggle-row'(el){const id=+el.dataset.id;if(!ui.open.delete(id))ui.open.add(id);keepFocus(()=>renderResult(compute(S)));},
+  'photo'(el,e){pickTap(el,e,'photo');},
+  'camera'(el,e){pickTap(el,e,'camera');},
+  'name-ok'(el){const it=item(+el.dataset.id);if(!it)return;clearCheck(it);save();},
+  'cancel-ai'(){if(ui.aiCtl)ui.aiCtl.abort();},
+  'photo-clear'(){setPhoto(null);},
+  'dock-toggle'(){setDock(!ui.dock);},
+  'dock-zoom'(){const z=$('dock').classList.toggle('zoom');$('zoomBtn').textContent=z?'작게':'크게';$('zoomBtn').setAttribute('aria-pressed',String(z));},
+  'toggle-paste'(el){const b=$('pasteBox');b.hidden=!b.hidden;el.setAttribute('aria-expanded',String(!b.hidden));if(!b.hidden)$('pasteArea').focus();},
+  'parse-paste'(){
+    const t=$('pasteArea').value;if(!t.trim()){notice('붙여넣은 내용이 없어요.',true);return;}
+    offerReceipt(parseReceiptText(t),'텍스트').then(done=>{if(done){$('pasteArea').value='';$('pasteBox').hidden=true;$('btnPaste').setAttribute('aria-expanded','false');}});
+  },
+  'clear-sample'(){mutate('예시를 지웠어요.',()=>{archive();startWith(blankState());});goStep(1);},
+  'load-sample'(){mutate('예시를 채웠어요.',()=>{startWith(sampleState());});goStep(3);},
+  'add-item'(){newItem();},
+  'add-person'(){const el=$('personName'),v=el.value.trim();el.focus();if(!v)return;el.value='';addPeople(v);},
+  'del-person'(el){
+    const p=person(+el.dataset.id);if(!p)return;
+    mutate(p.name+' 님을 뺐어요.',()=>{
+      S.people=S.people.filter(x=>x.id!==p.id);
+      S.items.forEach(it=>{delete it.eaters[p.id];});
+      delete S.done[p.id];if(S.payer===p.id)S.payer=null;if(ui.cur===p.id)ui.cur=null;
+    });
+  },
+  'view'(el){ui.view=el.dataset.v==='person'?'person':'menu';if(ui.view==='person'&&!person(ui.cur)){const n=S.people.find(p=>!S.done[p.id])||S.people[0];ui.cur=n?n.id:null;}keepFocus(renderItems);renderDerived();},
+  'toggle-eater'(el){const it=item(+el.dataset.id),pid=+el.dataset.pid;if(!it||!person(pid))return;setW(it,pid,it.eaters[pid]>0?0:1);afterPick(it);},
+  'w-inc'(el){const it=item(+el.dataset.id),pid=+el.dataset.pid;if(!it)return;setW(it,pid,(it.eaters[pid]||0)+1);afterPick(it);},
+  'w-dec'(el){const it=item(+el.dataset.id),pid=+el.dataset.pid;if(!it)return;setW(it,pid,(it.eaters[pid]||0)-1);afterPick(it);},
+  'all-eaters'(el){
+    const it=item(+el.dataset.id);if(!it)return;
+    if(S.people.every(p=>it.eaters[p.id]>0)){it.eaters={};ui.portion.delete(it.id);}
+    else S.people.forEach(p=>{if(!(it.eaters[p.id]>0))it.eaters[p.id]=1;});
+    afterPick(it);
+  },
+  'toggle-portion'(el){
+    const it=item(+el.dataset.id);if(!it)return;
+    if(isPortion(it)){ui.portion.delete(it.id);Object.keys(it.eaters).forEach(k=>{it.eaters[k]=1;});}
+    else ui.portion.add(it.id);
+    afterPick(it);
+  },
+  'del-item'(el){
+    const it=item(+el.dataset.id);if(!it)return;
+    mutate((it.name||'메뉴')+'을(를) 지웠어요.',()=>{
+      S.items=S.items.filter(x=>x.id!==it.id);
+      S.adj.forEach(a=>{if(a.itemId===it.id)a.itemId=null;});
+    });
+  },
+  'pick-person'(el){ui.cur=+el.dataset.id;keepFocus(renderItems);},
+  'pick-toggle'(el){const it=item(+el.dataset.id),p=person(ui.cur);if(!it||!p)return;setW(it,p.id,it.eaters[p.id]>0?0:1);delete S.done[p.id];afterPick(it);},
+  'pick-inc'(el){const it=item(+el.dataset.id),p=person(ui.cur);if(!it||!p)return;setW(it,p.id,(it.eaters[p.id]||0)+1);afterPick(it);},
+  'pick-dec'(el){const it=item(+el.dataset.id),p=person(ui.cur);if(!it||!p)return;setW(it,p.id,(it.eaters[p.id]||0)-1);afterPick(it);},
+  'done-person'(){
+    const p=person(ui.cur);if(!p)return;
+    S.done[p.id]=true;
+    const next=S.people.find(x=>!S.done[x.id]);
+    ui.cur=next?next.id:null;
+    renderItems();renderDerived();
+    if(next){toast(next.name+' 님 차례예요. 폰을 건네주세요.');window.scrollTo(0,0);}
+    else ACT.next();
+  },
+  'add-adj'(el){
+    if(S.adj.length>=LIMITS.adj){toast('할인과 추가 금액은 합쳐서 '+LIMITS.adj+'개까지 넣을 수 있어요.');return;}
+    const kind=el.dataset.v==='extra'?'extra':'disc';
+    const a={id:S.uid++,kind,name:'',val:0,unit:'won',mode:kind==='disc'?'prop':'equal',itemId:null,src:''};
+    S.adj.push(a);renderAdj();renderDerived();
+    const f=$('adj-'+a.id+'-val');if(f)f.focus();
+  },
+  'del-adj'(el){const id=+el.dataset.id;mutate('지웠어요.',()=>{S.adj=S.adj.filter(a=>a.id!==id);});},
+  'adj-unit'(el){
+    const a=S.adj.find(x=>x.id===+el.dataset.id);if(!a||a.unit===el.dataset.v)return;
+    a.unit=el.dataset.v==='pct'?'pct':'won';a.val=0;
+    renderAdj();renderDerived();
+    const f=$('adj-'+a.id+'-val');if(f)f.focus();
+  },
+  'set-payer'(el){const id=+el.dataset.id;S.payer=S.payer===id?null:id;keepFocus(renderPay);renderDerived();},
+  'unit'(el){S.unit=[1,10,100].includes(+el.dataset.v)?+el.dataset.v:1;renderPay();renderDerived();},
+  'goto-un'(){
+    ui.view='menu';if(ui.step!==3)goStep(3);else{renderItems();renderDerived();}
+    const R=compute(S),first=R&&R.unassigned[0],el=first&&$('item-'+first.id);
+    if(el){goTo(el);const b=el.querySelector('.eater');if(b)b.focus({preventScroll:true});}
+  },
+  'confirm-shared'(){
+    const R=compute(S);if(!R||!R.unassigned.length)return;
+    const ids=new Set(R.unassigned.map(i=>i.id));
+    mutate('메뉴 '+ids.size+'개를 다같이 나눴어요.',()=>{S.items.forEach(it=>{if(ids.has(it.id))S.people.forEach(p=>{it.eaters[p.id]=1;});});});
+  },
+  'copy'(){
+    const R=compute(S);if(!R)return;
+    const text=summaryText(S,R,ui.withMenu);archive();
+    copyText(text,'복사했어요. 채팅방에 붙여넣으세요.');
+  },
+  'save-hist'(){
+    flushLater();
+    const r=archive();
+    toast(r==='ok'?'기록에 저장했어요.':r==='same'?'이미 저장돼 있어요.':r==='none'?'아직 저장할 내용이 없어요.':'저장 공간이 없어요. 코드로 복사해 보관하세요.');
+  },
+  async 'reset'(){
+    if(!await leaveCurrent())return;
+    mutate('새 정산이에요. 지난 건 「지난 기록」에 있어요.',()=>{startWith(blankState());});
+    goStep(1);
+  },
+  async 'hist-load'(el){
+    const h=ui.hist.find(x=>String(x.id)===el.dataset.id);if(!h)return;
+    const st=sanitizeState(h.state);if(!st){toast('이 기록은 읽을 수 없어요.');return;}
+    if(!await leaveCurrent())return;
+    mutate('「'+String(h.title||'정산').slice(0,30)+'」을(를) 열었어요.',()=>{st.sample=false;startWith(st);});
+    goStep(firstOpenStep());
+  },
+  'hist-del'(el){
+    const i=ui.hist.findIndex(x=>String(x.id)===el.dataset.id);if(i<0)return;
+    const gone=ui.hist.splice(i,1)[0];saveHist();renderHistory();
+    toast('기록을 지웠어요.',()=>{ui.hist.splice(i,0,gone);saveHist();renderHistory();});
+  },
+  'export'(){
+    if(!S.people.length&&!S.items.length){toast('아직 내보낼 내용이 없어요.');return;}
+    copyText(encodeState(S),'코드를 복사했어요. 다른 기기에서 붙여넣으세요.');
+  },
+  'toggle-import'(el){const b=$('importBox');b.hidden=!b.hidden;el.setAttribute('aria-expanded',String(!b.hidden));if(!b.hidden)$('importArea').focus();},
+  async 'import'(){
+    const st=decodeState($('importArea').value);
+    if(!st||!(st.people.length||st.items.length)){toast('코드를 읽지 못했어요. RS2. 부터 끝까지 붙여넣어 주세요.');return;}
+    if(!await leaveCurrent())return;
+    mutate('정산을 가져왔어요.',()=>{startWith(st);});
+    $('importArea').value='';$('importBox').hidden=true;$('btnImport').setAttribute('aria-expanded','false');
+    goStep(firstOpenStep());
+  }
+};
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');
+  if(!el||el.disabled)return;
+  const f=ACT[el.dataset.act];if(f)f(el,e);
+});
+
+/* text fields inside lists: update state and only the parts that depend on it, never the field being typed in */
+/* the user has looked at a doubtful name (edited it, or said it is right) */
+function clearCheck(it){if(!it.chk)return;delete it.chk;const el=$('it-'+it.id+'-chk');if(el)el.remove();const r=$('edit-'+it.id);if(r)r.classList.remove('chk');}
+const CH={
+  'item-name'(el){const it=item(+el.dataset.id);if(!it)return;it.name=el.value.trim().slice(0,LIMITS.name);clearCheck(it);refreshAdjOptions();later('item:'+it.id);later('derived');},
+  'item-qty'(el){const it=item(+el.dataset.id);if(!it)return;it.qty=toInt(el.value,999)||1;el.value=it.qty;later('item:'+it.id);later('derived');},
+  'item-price'(el){const it=item(+el.dataset.id);if(!it)return;it.price=toInt(el.value,99999999);el.value=it.price?num(it.price):'';refreshAdjOptions();later('item:'+it.id);later('derived');},
+  'adj-name'(el){const a=S.adj.find(x=>x.id===+el.dataset.id);if(!a)return;a.name=el.value.trim().slice(0,30);save();},
+  'adj-val'(el){const a=S.adj.find(x=>x.id===+el.dataset.id);if(!a)return;a.val=a.unit==='pct'?toPct(el.value,a.kind==='disc'?100:1000):toInt(el.value,99999999);el.value=a.val?(a.unit==='pct'?a.val:num(a.val)):'';later('derived');},
+  'adj-mode'(el){
+    const a=S.adj.find(x=>x.id===+el.dataset.id);if(!a)return;
+    const ok=a.kind==='disc'?['prop','equal','item']:['equal','prop'];
+    a.mode=ok.includes(el.value)?el.value:ok[0];if(a.mode!=='item')a.itemId=null;
+    keepFocus(()=>{const card=$('adj-'+a.id);if(card)card.outerHTML=adjCard(a);});
+    renderDerived();
+  },
+  'adj-item'(el){const a=S.adj.find(x=>x.id===+el.dataset.id);if(!a)return;const it=item(+el.value);a.itemId=it?it.id:null;later('derived');}
+};
+document.addEventListener('change',e=>{
+  const el=e.target.closest('[data-ch]');
+  if(el){const f=CH[el.dataset.ch];if(f)f(el);}
+});
+$('title').addEventListener('input',e=>{S.title=e.target.value.slice(0,60);save('title');});
+$('title').addEventListener('change',()=>{S.title=S.title.trim();later('derived');});
+$('account').addEventListener('input',e=>{S.account=e.target.value.slice(0,80);save('account');});
+$('account').addEventListener('change',()=>{S.account=S.account.trim();later('derived');});
+$('receiptTotal').addEventListener('change',e=>{S.receiptTotal=toInt(e.target.value,999999999)||null;e.target.value=S.receiptTotal?num(S.receiptTotal):'';later('derived');});
+/* Enter moves on: name -> price -> a new line */
+$('editList').addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||e.isComposing)return;
+  const el=e.target.closest('[data-ch]');if(!el)return;e.preventDefault();
+  if(el.dataset.ch==='item-name'){$('it-'+el.dataset.id+'-price').focus();return;}
+  if(el.dataset.ch!=='item-price')return;
+  el.blur();flushLater();
+  const i=S.items.findIndex(x=>x.id===+el.dataset.id),nx=S.items[i+1];
+  if(nx)$('it-'+nx.id+'-name').focus();else newItem();
+});
+$('personName').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();ACT['add-person']();}});
+for(const id of ['fileInput','camInput'])$(id).addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)recognize(f);});
+document.addEventListener('dragover',e=>{if(e.dataTransfer&&Array.from(e.dataTransfer.types||[]).includes('Files'))e.preventDefault();});
+document.addEventListener('drop',e=>{
+  const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+  if(!f)return;e.preventDefault();
+  if(f.type.startsWith('image/')&&!ui.aiOff&&!ui.aiCtl){if(consented())recognize(f);else askConsent('photo',f);}
+});
+
+/* On a web address (not inside Claude, not opened as a file) offer the browser what it needs to put the page on the home screen. */
+if(!window.claude&&/^https?:$/.test(location.protocol)){
+  try{
+    const icon=n=>({src:document.querySelector(n===192?'link[rel="icon"]':'link[rel="apple-touch-icon"]').href,sizes:n+'x'+n,type:'image/png',purpose:'any'});
+    const here=location.href.split('#')[0];
+    const m={name:'영수증 정산기',short_name:'정산기',start_url:here,scope:here.replace(/[^/]*$/,''),display:'standalone',background_color:'#f2f4f6',theme_color:'#f2f4f6',lang:'ko',icons:[icon(192),icon(180)]};
+    const link=document.createElement('link');link.rel='manifest';
+    link.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));
+    document.head.appendChild(link);
+  }catch(e){}
+}
+
+/* ---------- boot ---------- */
+load();loadHist();
+ui.step=firstOpenStep();ui.resume=!S.sample&&S.items.length>0;
+if(ui.resume)$('resumeMsg').textContent='하던 정산이 있어요'+(S.title?' · '+S.title:'');
+try{history.replaceState({step:ui.step},'');}catch(e){}
+renderAll();renderHistory();
+</script>
+</body>
+</html>
