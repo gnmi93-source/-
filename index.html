@@ -16,6 +16,10 @@
 <!-- 화면과 사진 읽기 서버의 주소가 다를 때만 채웁니다. 예: content="https://my-receipt-api.example.com" -->
 <meta name="receipt-api" content="">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* the chosen theme is set before the first paint, so the page never flashes in the other one; without a choice it follows the device */
+try{const t=localStorage.getItem('rsplit2.theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}
+</script>
 <style>
 :root{
   /* Layout: a plain grey page of white rounded cards, one step on screen at a time, one blue button at the bottom.
@@ -262,6 +266,9 @@ dialog h3{margin:0 0 8px;font-size:21px;line-height:1.35;font-weight:700;letter-
 .top-in,.steps{max-width:600px;margin:0 auto}
 .top-in{display:flex;align-items:center;gap:4px;min-height:44px}
 .top h1{flex:1;min-width:0;margin:0;font-size:18px;line-height:1.3;font-weight:700;letter-spacing:-.02em}
+.theme-btn{width:44px;height:44px;display:grid;place-items:center;color:var(--sub);margin-right:-8px}
+.theme-btn .sun,.theme-btn.is-dark .moon{display:none}
+.theme-btn.is-dark .sun{display:inline}
 .btn-plain{background:none;color:var(--sub);min-height:44px}
 .btn-line{background:var(--surface)}
 .steps{display:flex;gap:6px;margin-top:4px}
@@ -349,6 +356,7 @@ body:not([data-step="4"]) :is(#cardSend,#endBtns,#alerts){display:none}
     <h1>영수증 정산기</h1>
     <button type="button" class="btn btn-sm btn-plain" data-act="undo" id="undoBtn" disabled>되돌리기</button>
     <button type="button" class="btn btn-sm btn-plain" data-act="goto-hist" id="histBtn">지난 기록</button>
+    <button type="button" class="icon-btn theme-btn" data-act="theme" id="themeBtn"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
   </div>
   <nav class="steps" id="steps" aria-label="정산 단계"></nav>
 </header>
@@ -2290,7 +2298,17 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ---------- actions ---------- */
+const LS_THEME='rsplit2.theme',sysDark=window.matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':sysDark.matches;};
+function renderTheme(){
+  const dark=isDark(),b=$('themeBtn'),name=dark?'라이트 모드로 바꾸기':'다크 모드로 바꾸기';
+  b.classList.toggle('is-dark',dark);b.setAttribute('aria-label',name);b.title=name;
+  if(document.documentElement.dataset.theme)document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.content=dark?'#17171c':'#f2f4f6';});
+}
+if(sysDark.addEventListener)sysDark.addEventListener('change',renderTheme);else if(sysDark.addListener)sysDark.addListener(renderTheme);
+renderTheme();
 const ACT={
+  'theme'(){const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;lsSet(LS_THEME,t);renderTheme();},
   'undo'(){undo();},
   'step'(el){goStep(+el.dataset.v);},
   'goto-hist'(){goStep('hist');},
